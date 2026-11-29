@@ -1,0 +1,176 @@
+{
+  "suite_version": "2.3.2",
+  "project_type": "fullstack",
+  "experience_mode": "product",
+  "capabilities": {
+    "has_ui": true,
+    "has_api_or_storage": true,
+    "creative_showcase": false,
+    "uses_gsap_plugins": false,
+    "uses_webgl": false,
+    "has_generated_assets": false,
+    "has_narrative_motion": false,
+    "selects_component_base": false
+  },
+  "skills_read": [
+    {
+      "name": "project-architect",
+      "references": [
+        "routing.md",
+        "workflow-and-gates.md",
+        "security-and-autonomy.md",
+        "fidelity-contract.md",
+        "execution-evidence.md"
+      ]
+    },
+    {
+      "name": "product-engineering",
+      "references": [
+        "product-and-mvp.md",
+        "architecture-and-stack.md"
+      ]
+    },
+    {
+      "name": "premium-ux-ui",
+      "references": [
+        "design-principles.md",
+        "creative-quality-bar.md"
+      ]
+    },
+    {
+      "name": "quality-security",
+      "references": [
+        "verification-gates.md",
+        "security-review.md",
+        "visual-acceptance.md",
+        "performance-gates.md"
+      ]
+    },
+    {
+      "name": "project-memory-bridge",
+      "references": [
+        "schema.md",
+        "operations.md",
+        "security.md"
+      ]
+    },
+    {
+      "name": "smart-context-efficiency",
+      "references": []
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "references": []
+    },
+    {
+      "name": "playwright-best-practices",
+      "references": [
+        "test-suite-structure.md",
+        "locators.md",
+        "assertions-waiting.md"
+      ]
+    }
+  ],
+  "artifacts": {
+    "product": "docs/PRODUCT.md",
+    "design": "docs/DESIGN.md"
+  },
+  "decisions": {
+    "art_direction": "Forest-green research workspace, ivory conversation canvas, folio artwork in CSS and dedicated evidence panel."
+  },
+  "visual_review": {
+    "captures": [
+      "docs/screenshots/workspace-375.png",
+      "docs/screenshots/workspace-768.png",
+      "docs/screenshots/workspace-1024.png",
+      "docs/screenshots/assistant-1440.png",
+      "docs/screenshots/citation-1440.png",
+      "docs/screenshots/library-1440.png"
+    ],
+    "rounds": 2,
+    "blockers_open": 0
+  },
+  "scope_exclusions": [
+    "OCR, SaaS sync, high availability and public hosting",
+    "Advanced motion and 3D had no product role."
+  ],
+  "checks": [
+    {
+      "name": "build",
+      "status": "PASS",
+      "evidence": "Next.js production export, tsc --noEmit and Ruff all passed."
+    },
+    {
+      "name": "api",
+      "status": "PASS",
+      "evidence": "12 integration tests each on SQLite and PostgreSQL/pgvector. Native real-Ollama and Compose extractive HTTP smoke and both restore checks passed."
+    },
+    {
+      "name": "security-review",
+      "status": "PASS",
+      "evidence": "Object ownership, cross-space and role rules, bounded payload, duplicate ingestion, concurrent withdrawal, provider citation validation and dependency audits verified in the local scope."
+    },
+    {
+      "name": "browser-e2e",
+      "status": "PASS",
+      "evidence": "7 Playwright checks passed in Chrome, including the new corrupt-revision and citation-withdrawal flow. The separate walkthrough from the initial delivery produced docs/demo.mp4."
+    },
+    {
+      "name": "visual-inspection",
+      "status": "PASS",
+      "evidence": "Chrome captures at widths 375, 768, 1024 and 1440. Desktop and mobile inspected. Upload, evidence and library interaction passed."
+    },
+    {
+      "name": "accessibility",
+      "status": "PASS",
+      "evidence": "Axe checks of sign-in, assistant, library and upload plus keyboard focus, reduced motion and no horizontal overflow. Scope excludes formal compliance certification."
+    },
+    {
+      "name": "performance",
+      "status": "PASS",
+      "evidence": "Browser lab sign-in LCP 32–40 ms and CLS 0 in three loopback runs. SQLite 10,000-chunk retrieval p95 403.91 ms over 30 timed queries. Warm Ollama content-token p95 204 ms over 62 logged responses."
+    },
+    {
+      "name": "ai-evaluation",
+      "status": "PASS",
+      "evidence": "Two full 80-question synthetic corpus evaluations completed. Hybrid recall@5 100%, valid citations 100%, correct abstention 100%, zero decoy exposures in each run."
+    },
+    {
+      "name": "operational-acceptance-security-and-lifecycle",
+      "status": "PASS",
+      "evidence": "On 2026-11-27, all 24 operational scenarios passed in the extractive profile and in both Ollama sessions. See docs/ACEPTACION_OPERATIVA.md."
+    },
+    {
+      "name": "operational-acceptance-grounding-and-abstention",
+      "status": "FAIL",
+      "evidence": "Ollama passed 29/32 reviewed cases. On an open question it omitted a policy contradiction in 3/3 repetitions and failed two required abstentions. See docs/ACEPTACION_OPERATIVA.md and the detailed JSON results.",
+      "next_action": "Repeat the operational dataset after improving conflict detection and abstention for unsupported conditions."
+    },
+    {
+      "name": "operational-generation-latency",
+      "status": "FAIL",
+      "evidence": "One job at default 8192 context and one at 4096 were still generating after 120 seconds. Measured complete-answer p95 was 11.62 seconds across the completed primary cases.",
+      "next_action": "Isolate the cause of long jobs and recheck warm/cold response times and recovery."
+    },
+    {
+      "name": "field-accessibility-and-performance",
+      "status": "NOT_RUN",
+      "evidence": "Chrome laboratory tests covered focus, reduced motion, LCP and CLS. No screen-reader or field INP dataset was collected.",
+      "reason": "Screen-reader and real-user INP runs are outside the laboratory checks.",
+      "next_action": "Run with target user environments before a shared deployment."
+    },
+    {
+      "name": "quality-generalization",
+      "status": "NOT_RUN",
+      "evidence": "The original benchmark and the operational acceptance report both used synthetic documents.",
+      "reason": "No representative institutional corpus was used in these checks.",
+      "next_action": "Measure on a frozen corpus representative of the intended documents, including multilingual and borderline questions."
+    }
+  ],
+  "limitations": [
+    "SSE streams progress and releases answer text after validation.",
+    "No formal human entailment study or sustained GPU/RAM profiling.",
+    "Automated backup scheduling and hosted CI execution were not exercised.",
+    "No Git repository existed in the starting folder."
+  ]
+}

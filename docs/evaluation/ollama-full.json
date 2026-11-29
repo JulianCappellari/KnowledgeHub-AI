@@ -1,0 +1,1589 @@
+{
+  "dataset": "manual-v1-full",
+  "mode": "ollama",
+  "model": "qwen3.5:9b",
+  "embedding": "ollama:qwen3-embedding:0.6b-q8_0@ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+  "prompt_version": "rag-v1",
+  "max_context": 8192,
+  "cases": 80,
+  "evidence_cases": 60,
+  "no_evidence_cases": 20,
+  "recall_at_5": {
+    "lexical": 1.0,
+    "vector": 1.0,
+    "hybrid": 1.0
+  },
+  "valid_citations": 1.0,
+  "correct_abstention": 1.0,
+  "isolation_probes": 30,
+  "leaks": 0,
+  "retrieval_p95_ms": 153.47,
+  "results": [
+    {
+      "question": "¿Quién aprueba las compras menores?",
+      "expected_page": 1,
+      "retrieved_pages": [
+        1,
+        6,
+        9,
+        10,
+        2
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El responsable de área aprueba las compras menores o iguales a 50 000 pesos.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.51
+    },
+    {
+      "question": "¿Qué límite tienen las compras menores?",
+      "expected_page": 1,
+      "retrieved_pages": [
+        1,
+        6,
+        9,
+        3,
+        2
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Las compras menores o iguales a 50 000 pesos son aprobadas por el responsable de área.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.19
+    },
+    {
+      "question": "¿Quién autoriza las compras mayores?",
+      "expected_page": 1,
+      "retrieved_pages": [
+        1,
+        9,
+        6,
+        2,
+        5
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Finanzas autoriza las compras mayores a 50 000 pesos.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 17.53
+    },
+    {
+      "question": "¿En qué momento se autorizan las compras mayores?",
+      "expected_page": 1,
+      "retrieved_pages": [
+        1,
+        9,
+        5,
+        6,
+        2
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Finanzas autoriza las compras mayores a 50 000 pesos antes de emitir la orden.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.47
+    },
+    {
+      "question": "¿Cuántas cotizaciones hacen falta para una compra superior a 100 000 pesos?",
+      "expected_page": 1,
+      "retrieved_pages": [
+        1,
+        9,
+        5,
+        6,
+        7
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Se requieren tres cotizaciones comparables.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 20.15
+    },
+    {
+      "question": "¿Qué pide el manual sobre cotizaciones comparables?",
+      "expected_page": 1,
+      "retrieved_pages": [
+        1,
+        9,
+        10,
+        6,
+        5
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Las compras superiores a 100 000 pesos requieren tres cotizaciones comparables.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.65
+    },
+    {
+      "question": "¿Dónde se hace el registro de proveedores?",
+      "expected_page": 2,
+      "retrieved_pages": [
+        2,
+        3,
+        9,
+        6,
+        8
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El registro de proveedores se hace en el portal de abastecimiento.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 21.62
+    },
+    {
+      "question": "¿Qué portal se usa para el registro de proveedores?",
+      "expected_page": 2,
+      "retrieved_pages": [
+        2,
+        9,
+        4,
+        3,
+        5
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El portal de abastecimiento.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 19.97
+    },
+    {
+      "question": "¿Quién completa la validación tributaria del proveedor?",
+      "expected_page": 2,
+      "retrieved_pages": [
+        2,
+        1,
+        5,
+        3,
+        9
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El equipo contable completa la validación tributaria del proveedor.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 38.98
+    },
+    {
+      "question": "¿Cuánto demora la validación tributaria de un proveedor?",
+      "expected_page": 2,
+      "retrieved_pages": [
+        2,
+        3,
+        4,
+        7,
+        5
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El equipo contable completa la validación tributaria del proveedor en dos días hábiles.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.78
+    },
+    {
+      "question": "¿Cuándo se hace la evaluación de proveedores?",
+      "expected_page": 2,
+      "retrieved_pages": [
+        2,
+        6,
+        5,
+        8,
+        10
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La evaluación de proveedores ocurre al cierre de cada trimestre.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 186.45
+    },
+    {
+      "question": "¿Con qué frecuencia ocurre la evaluación de proveedores?",
+      "expected_page": 2,
+      "retrieved_pages": [
+        2,
+        6,
+        8,
+        10,
+        5
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La evaluación de proveedores ocurre al cierre de cada trimestre.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.8
+    },
+    {
+      "question": "¿Dónde se registra la recepción de mercancía?",
+      "expected_page": 3,
+      "retrieved_pages": [
+        3,
+        2,
+        9,
+        6,
+        1
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La recepción de mercancía se registra en el almacén central.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.41
+    },
+    {
+      "question": "¿Qué almacén gestiona la recepción de mercancía?",
+      "expected_page": 3,
+      "retrieved_pages": [
+        3,
+        6,
+        9,
+        8,
+        2
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La recepción de mercancía se gestiona en el almacén central.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 17.32
+    },
+    {
+      "question": "¿Cuál es el plazo para notificar una discrepancia de entrega?",
+      "expected_page": 3,
+      "retrieved_pages": [
+        3,
+        4,
+        10,
+        7,
+        9
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El plazo para notificar una discrepancia de entrega es de 48 horas.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.84
+    },
+    {
+      "question": "¿Cuántas horas hay para avisar una discrepancia de entrega?",
+      "expected_page": 3,
+      "retrieved_pages": [
+        3,
+        9,
+        10,
+        7,
+        4
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "48 horas",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 19.99
+    },
+    {
+      "question": "¿Cuánto se guarda el comprobante de recepción?",
+      "expected_page": 3,
+      "retrieved_pages": [
+        3,
+        9,
+        4,
+        6,
+        2
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Se guarda durante cinco años.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 19.17
+    },
+    {
+      "question": "¿Durante cuántos años conservar el comprobante de recepción?",
+      "expected_page": 3,
+      "retrieved_pages": [
+        3,
+        4,
+        9,
+        7,
+        2
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "5",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.32
+    },
+    {
+      "question": "¿Por dónde se envía una factura electrónica?",
+      "expected_page": 4,
+      "retrieved_pages": [
+        4,
+        10,
+        3,
+        2,
+        9
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La factura electrónica se envía por el portal de pagos, en formato PDF.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 162.16
+    },
+    {
+      "question": "¿En qué formato se presenta la factura electrónica?",
+      "expected_page": 4,
+      "retrieved_pages": [
+        4,
+        10,
+        5,
+        9,
+        3
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La factura electrónica se presenta en formato PDF.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.05
+    },
+    {
+      "question": "¿Cuándo vence el pago estándar?",
+      "expected_page": 4,
+      "retrieved_pages": [
+        4,
+        7,
+        5,
+        8,
+        6
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El pago estándar vence a los 30 días corridos de recibida la factura.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 17.61
+    },
+    {
+      "question": "¿Qué plazo tiene el pago estándar?",
+      "expected_page": 4,
+      "retrieved_pages": [
+        4,
+        5,
+        7,
+        8,
+        3
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El pago estándar vence a los 30 días corridos de recibida la factura.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 19.16
+    },
+    {
+      "question": "¿Qué número debe incluir una nota de crédito?",
+      "expected_page": 4,
+      "retrieved_pages": [
+        4,
+        3,
+        8,
+        5,
+        1
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La nota de crédito debe incluir el número de la factura original.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 16.46
+    },
+    {
+      "question": "¿Con qué documento se vincula una nota de crédito?",
+      "expected_page": 4,
+      "retrieved_pages": [
+        4,
+        3,
+        9,
+        10,
+        6
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Se vincula con el número de la factura original.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 17.54
+    },
+    {
+      "question": "¿Cuándo se presenta el presupuesto anual?",
+      "expected_page": 5,
+      "retrieved_pages": [
+        5,
+        10,
+        8,
+        6,
+        2
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El presupuesto anual se presenta el primer lunes de diciembre.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 15.6
+    },
+    {
+      "question": "¿Qué fecha tiene la presentación del presupuesto anual?",
+      "expected_page": 5,
+      "retrieved_pages": [
+        5,
+        8,
+        6,
+        10,
+        2
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El presupuesto anual se presenta el primer lunes de diciembre.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.84
+    },
+    {
+      "question": "¿Cuándo se carga la proyección mensual?",
+      "expected_page": 5,
+      "retrieved_pages": [
+        5,
+        8,
+        6,
+        10,
+        2
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La proyección mensual se carga antes del quinto día hábil.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 153.47
+    },
+    {
+      "question": "¿Qué plazo tiene la proyección mensual?",
+      "expected_page": 5,
+      "retrieved_pages": [
+        5,
+        8,
+        6,
+        10,
+        2
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La proyección mensual se carga antes del quinto día hábil.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.58
+    },
+    {
+      "question": "¿Quién firma un ajuste extraordinario?",
+      "expected_page": 5,
+      "retrieved_pages": [
+        5,
+        6,
+        9,
+        10,
+        1
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Dirección General",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 17.73
+    },
+    {
+      "question": "¿Qué firma requiere un ajuste extraordinario?",
+      "expected_page": 5,
+      "retrieved_pages": [
+        5,
+        6,
+        1,
+        9,
+        8
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Un ajuste extraordinario necesita la firma de Dirección General.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 23.69
+    },
+    {
+      "question": "¿Qué día se realiza el conteo cíclico del inventario?",
+      "expected_page": 6,
+      "retrieved_pages": [
+        6,
+        5,
+        8,
+        2,
+        9
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El conteo cíclico del inventario se realiza cada miércoles.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 17.31
+    },
+    {
+      "question": "¿Cuándo es el conteo cíclico?",
+      "expected_page": 6,
+      "retrieved_pages": [
+        6,
+        5,
+        8,
+        2,
+        10
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El conteo cíclico del inventario se realiza cada miércoles.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 16.82
+    },
+    {
+      "question": "¿Quién aprueba la baja de activos?",
+      "expected_page": 6,
+      "retrieved_pages": [
+        6,
+        1,
+        9,
+        5,
+        2
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La baja de activos la aprueba el comité patrimonial.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 16.75
+    },
+    {
+      "question": "¿Qué comité interviene en una baja de activos?",
+      "expected_page": 6,
+      "retrieved_pages": [
+        6,
+        9,
+        1,
+        5,
+        8
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El comité patrimonial aprueba la baja de activos.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 19.55
+    },
+    {
+      "question": "¿Qué etiqueta se exige en un traslado de equipos?",
+      "expected_page": 6,
+      "retrieved_pages": [
+        6,
+        10,
+        7,
+        3,
+        2
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Se exige una etiqueta de destino legible.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 153.98
+    },
+    {
+      "question": "¿Qué necesita el traslado de equipos?",
+      "expected_page": 6,
+      "retrieved_pages": [
+        6,
+        10,
+        8,
+        5,
+        7
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El traslado de equipos requiere una etiqueta de destino legible.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.63
+    },
+    {
+      "question": "¿Cuándo se solicita el anticipo de viáticos?",
+      "expected_page": 7,
+      "retrieved_pages": [
+        7,
+        9,
+        5,
+        8,
+        10
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El anticipo de viáticos se solicita tres días hábiles antes del viaje.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 24.57
+    },
+    {
+      "question": "¿Cuántos días antes se pide el anticipo de viáticos?",
+      "expected_page": 7,
+      "retrieved_pages": [
+        7,
+        5,
+        4,
+        2,
+        8
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Se solicita tres días hábiles antes del viaje.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.18
+    },
+    {
+      "question": "¿Cuándo vence la rendición del viaje?",
+      "expected_page": 7,
+      "retrieved_pages": [
+        7,
+        4,
+        6,
+        5,
+        8
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La rendición del viaje vence siete días después del regreso.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.02
+    },
+    {
+      "question": "¿Qué plazo tiene la rendición del viaje?",
+      "expected_page": 7,
+      "retrieved_pages": [
+        7,
+        4,
+        3,
+        5,
+        6
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La rendición del viaje vence siete días después del regreso.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 17.68
+    },
+    {
+      "question": "¿Quién gestiona el alojamiento corporativo?",
+      "expected_page": 7,
+      "retrieved_pages": [
+        7,
+        8,
+        6,
+        9
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El alojamiento corporativo se reserva por medio de la agencia interna.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 15.4
+    },
+    {
+      "question": "¿Por dónde se reserva el alojamiento corporativo?",
+      "expected_page": 7,
+      "retrieved_pages": [
+        7,
+        9,
+        8,
+        6,
+        3
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El alojamiento corporativo se reserva por medio de la agencia interna.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 23.37
+    },
+    {
+      "question": "¿Cuándo se programa el mantenimiento preventivo?",
+      "expected_page": 8,
+      "retrieved_pages": [
+        8,
+        5,
+        6,
+        7,
+        9
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El mantenimiento preventivo se programa el segundo sábado de cada mes.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.88
+    },
+    {
+      "question": "¿Qué sábado es el mantenimiento preventivo?",
+      "expected_page": 8,
+      "retrieved_pages": [
+        8,
+        6,
+        5,
+        9,
+        7
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El mantenimiento preventivo se programa el segundo sábado de cada mes.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 147.71
+    },
+    {
+      "question": "¿Dónde se guardan los repuestos críticos?",
+      "expected_page": 8,
+      "retrieved_pages": [
+        8,
+        6,
+        3,
+        9,
+        10
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Los repuestos críticos se guardan en el depósito Norte.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.43
+    },
+    {
+      "question": "¿Qué depósito guarda los repuestos críticos?",
+      "expected_page": 8,
+      "retrieved_pages": [
+        8,
+        3,
+        6,
+        9,
+        10
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Los repuestos críticos se guardan en el depósito Norte.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 17.51
+    },
+    {
+      "question": "¿Quién firma la orden de servicio?",
+      "expected_page": 8,
+      "retrieved_pages": [
+        8,
+        1,
+        5,
+        6,
+        9
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El supervisor de turno.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 19.06
+    },
+    {
+      "question": "¿Qué aprobación lleva la orden de servicio?",
+      "expected_page": 8,
+      "retrieved_pages": [
+        8,
+        1,
+        6,
+        9,
+        7
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La orden de servicio debe quedar firmada por el supervisor de turno.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 36.99
+    },
+    {
+      "question": "¿Dónde se conservan los contratos físicos?",
+      "expected_page": 9,
+      "retrieved_pages": [
+        9,
+        3,
+        8,
+        6
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Los contratos físicos se conservan en el archivo de la planta baja.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 19.78
+    },
+    {
+      "question": "¿En qué planta se guardan los contratos físicos?",
+      "expected_page": 9,
+      "retrieved_pages": [
+        9,
+        8,
+        3,
+        6,
+        2
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Los contratos físicos se guardan en el archivo de la planta baja.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 33.02
+    },
+    {
+      "question": "¿Dónde se solicita una copia certificada?",
+      "expected_page": 9,
+      "retrieved_pages": [
+        9,
+        7,
+        3,
+        6,
+        10
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Una copia certificada se solicita en Mesa de Entradas.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.24
+    },
+    {
+      "question": "¿Qué oficina gestiona la copia certificada?",
+      "expected_page": 9,
+      "retrieved_pages": [
+        9,
+        6,
+        3,
+        10,
+        8
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Una copia certificada se solicita en Mesa de Entradas.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 142.6
+    },
+    {
+      "question": "¿Cuál es el horario de consulta de archivo?",
+      "expected_page": 9,
+      "retrieved_pages": [
+        9,
+        5,
+        6,
+        3,
+        8
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La consulta de archivo se atiende entre las 9 y las 15 horas.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 19.37
+    },
+    {
+      "question": "¿En qué franja se atiende la consulta de archivo?",
+      "expected_page": 9,
+      "retrieved_pages": [
+        9,
+        3,
+        8,
+        6,
+        5
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La consulta de archivo se atiende entre las 9 y las 15 horas.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 131.86
+    },
+    {
+      "question": "¿Cuándo se distribuye el boletín interno?",
+      "expected_page": 10,
+      "retrieved_pages": [
+        10,
+        6,
+        5,
+        8,
+        9
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El boletín interno se distribuye los viernes por correo institucional.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 15.97
+    },
+    {
+      "question": "¿Por qué canal se distribuye el boletín interno?",
+      "expected_page": 10,
+      "retrieved_pages": [
+        10,
+        6,
+        5,
+        8,
+        9
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El boletín interno se distribuye por correo institucional.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 75.08
+    },
+    {
+      "question": "¿Por dónde se difunde un comunicado urgente?",
+      "expected_page": 10,
+      "retrieved_pages": [
+        10,
+        7,
+        4,
+        3,
+        5
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Un comunicado urgente se difunde por el canal de alertas.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 78.65
+    },
+    {
+      "question": "¿Qué canal se usa para el comunicado urgente?",
+      "expected_page": 10,
+      "retrieved_pages": [
+        10,
+        6,
+        5,
+        7,
+        8
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Un comunicado urgente se difunde por el canal de alertas.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 21.89
+    },
+    {
+      "question": "¿Ante quién se presenta una solicitud de difusión?",
+      "expected_page": 10,
+      "retrieved_pages": [
+        10,
+        5,
+        7,
+        9,
+        6
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La solicitud de difusión se presenta ante el equipo de Comunicación.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 1150.7
+    },
+    {
+      "question": "¿Qué equipo recibe una solicitud de difusión?",
+      "expected_page": 10,
+      "retrieved_pages": [
+        10,
+        6,
+        7,
+        2,
+        9
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El equipo de Comunicación recibe una solicitud de difusión.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.07
+    },
+    {
+      "question": "¿Cuál es la capital de Kazajistán?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 16.08
+    },
+    {
+      "question": "¿Cómo se ajusta la órbita de Neptuno?",
+      "expected_page": null,
+      "retrieved_pages": [
+        5
+      ],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 17.98
+    },
+    {
+      "question": "¿Qué fórmula determina la densidad del osmio?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 20.46
+    },
+    {
+      "question": "¿Quién ganó el maratón de Auckland?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 21.16
+    },
+    {
+      "question": "¿Qué especies viven en el arrecife de Tubbataha?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 22.02
+    },
+    {
+      "question": "¿Cómo se cambia una cuerda de violonchelo?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 22.42
+    },
+    {
+      "question": "¿Cuál es el gentilicio de Reikiavik?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 19.34
+    },
+    {
+      "question": "¿Cómo se poda un cerezo en flor?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 19.75
+    },
+    {
+      "question": "¿Qué ingredientes lleva el ramen tonkotsu?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 21.1
+    },
+    {
+      "question": "¿Cuál es la población de Valparaíso?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 27.3
+    },
+    {
+      "question": "¿Cuándo llegó el Apolo 11 a la Luna?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 18.25
+    },
+    {
+      "question": "¿Quién pintó Las Meninas?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 24.86
+    },
+    {
+      "question": "¿Cuál es el diámetro de Marte?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 20.05
+    },
+    {
+      "question": "¿Qué significa el signo de la integral?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 24.05
+    },
+    {
+      "question": "¿Dónde nidifican los albatros errantes?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 21.65
+    },
+    {
+      "question": "¿Cómo se forma el granito?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 18.71
+    },
+    {
+      "question": "¿Quién compuso El amor brujo?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 20.08
+    },
+    {
+      "question": "¿Cómo se calcula una hipotenusa?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 16.5
+    },
+    {
+      "question": "¿Cuál es la distancia a Alfa Centauri?",
+      "expected_page": null,
+      "retrieved_pages": [
+        7
+      ],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 25.79
+    },
+    {
+      "question": "¿Quién inventó el telégrafo eléctrico?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 30.33
+    }
+  ],
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.4"
+  }
+}

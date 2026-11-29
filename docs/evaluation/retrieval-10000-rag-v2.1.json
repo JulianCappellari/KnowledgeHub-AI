@@ -1,0 +1,12 @@
+{
+  "backend": "sqlite",
+  "provider": "kh-hash-v1:256",
+  "chunks": 10000,
+  "requests": 30,
+  "retrieval_median_ms": 140.16,
+  "retrieval_p95_ms": 150.08,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.4"
+  }
+}

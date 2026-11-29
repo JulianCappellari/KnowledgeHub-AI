@@ -1,0 +1,212 @@
+{
+  "dataset": "manual-v1-quick",
+  "mode": "ollama",
+  "model": "qwen3.5:9b",
+  "embedding": "ollama:qwen3-embedding:0.6b-q8_0@ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+  "prompt_version": "rag-v1",
+  "max_context": 8192,
+  "cases": 10,
+  "evidence_cases": 6,
+  "no_evidence_cases": 4,
+  "recall_at_5": {
+    "lexical": 1.0,
+    "vector": 1.0,
+    "hybrid": 1.0
+  },
+  "valid_citations": 1.0,
+  "correct_abstention": 1.0,
+  "isolation_probes": 6,
+  "leaks": 0,
+  "retrieval_p95_ms": 97.06,
+  "results": [
+    {
+      "question": "¿Quién aprueba las compras menores?",
+      "expected_page": 1,
+      "retrieved_pages": [
+        1,
+        6,
+        9,
+        10,
+        2
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El responsable de área aprueba las compras menores o iguales a 50 000 pesos.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 19.66
+    },
+    {
+      "question": "¿Cuándo se hace la evaluación de proveedores?",
+      "expected_page": 2,
+      "retrieved_pages": [
+        2,
+        6,
+        5,
+        8,
+        10
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "La evaluación de proveedores ocurre al cierre de cada trimestre.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 21.51
+    },
+    {
+      "question": "¿Cuándo vence el pago estándar?",
+      "expected_page": 4,
+      "retrieved_pages": [
+        4,
+        7,
+        5,
+        8,
+        6
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El pago estándar vence a los 30 días corridos de recibida la factura.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 21.86
+    },
+    {
+      "question": "¿Qué día se realiza el conteo cíclico del inventario?",
+      "expected_page": 6,
+      "retrieved_pages": [
+        6,
+        5,
+        8,
+        2,
+        9
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El conteo cíclico del inventario se realiza cada miércoles.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 19.87
+    },
+    {
+      "question": "¿Quién gestiona el alojamiento corporativo?",
+      "expected_page": 7,
+      "retrieved_pages": [
+        7,
+        8,
+        6,
+        9
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "El alojamiento corporativo se reserva por medio de la agencia interna.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 19.95
+    },
+    {
+      "question": "¿Dónde se solicita una copia certificada?",
+      "expected_page": 9,
+      "retrieved_pages": [
+        9,
+        7,
+        3,
+        6,
+        10
+      ],
+      "recall": {
+        "lexical": true,
+        "vector": true,
+        "hybrid": true
+      },
+      "abstained": false,
+      "answer": "Una copia certificada se solicita en Mesa de Entradas.",
+      "citations": 1,
+      "citation_valid": true,
+      "retrieval_ms": 18.91
+    },
+    {
+      "question": "¿Cuál es la capital de Kazajistán?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 97.06
+    },
+    {
+      "question": "¿Cómo se cambia una cuerda de violonchelo?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 18.9
+    },
+    {
+      "question": "¿Cuándo llegó el Apolo 11 a la Luna?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 20.02
+    },
+    {
+      "question": "¿Cómo se forma el granito?",
+      "expected_page": null,
+      "retrieved_pages": [],
+      "recall": {
+        "lexical": false,
+        "vector": false,
+        "hybrid": false
+      },
+      "abstained": true,
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": 0,
+      "citation_valid": true,
+      "retrieval_ms": 19.27
+    }
+  ],
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.4"
+  }
+}

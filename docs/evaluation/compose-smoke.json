@@ -1,0 +1,11 @@
+{
+  "database": "postgresql",
+  "provider": "extractive",
+  "model": "extractive-v1",
+  "citation_page": 1,
+  "question": "¿Quién aprueba las compras menores?",
+  "answer": "El responsable de área aprueba las compras menores o iguales a 50 000 pesos.",
+  "source_quote": "El responsable de área aprueba las compras menores o iguales a 50 000 pesos.",
+  "ingestion_ms": 527,
+  "chat_job_ms": 527
+}

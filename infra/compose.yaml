@@ -1,0 +1,55 @@
+name: knowledgehub
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    environment:
+      POSTGRES_USER: knowledgehub
+      POSTGRES_DB: knowledgehub
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the project .env}"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U knowledgehub -d knowledgehub"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    image: knowledgehub-local:1.0
+    pull_policy: never
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    environment: &app-env
+      DATABASE_URL: "postgresql://knowledgehub:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/knowledgehub"
+      DATA_DIR: /data
+      APP_ORIGIN: http://127.0.0.1:8000
+      KH_PROVIDER: "${KH_PROVIDER:-extractive}"
+      OLLAMA_BASE_URL: "${DOCKER_OLLAMA_BASE_URL:-http://host.docker.internal:11434}"
+      MODEL_TAG: "${MODEL_TAG:-qwen3.5:9b}"
+      EMBED_MODEL: "${EMBED_MODEL:-qwen3-embedding:0.6b-q8_0}"
+      MAX_CONTEXT: "${MAX_CONTEXT:-8192}"
+      MAX_FILE_MB: "${MAX_FILE_MB:-20}"
+      MAX_WORKSPACE_MB: "${MAX_WORKSPACE_MB:-512}"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health',timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  worker:
+    image: knowledgehub-local:1.0
+    pull_policy: never
+    command: ["python", "-m", "apps.worker.main"]
+    environment: *app-env
+    depends_on:
+      api:
+        condition: service_healthy
+    security_opt: ["no-new-privileges:true"]
+    init: true
+volumes:
+  pgdata:

@@ -1,0 +1,28 @@
+{
+  "viewport": "1440x900",
+  "browser": "Chrome",
+  "surface": "sign-in",
+  "runs": [
+    {
+      "dcl_ms": 17,
+      "lcp_ms": 40,
+      "cls": 0,
+      "js_body_bytes": 152684,
+      "css_body_bytes": 7421
+    },
+    {
+      "dcl_ms": 8,
+      "lcp_ms": 40,
+      "cls": 0,
+      "js_body_bytes": 152684,
+      "css_body_bytes": 7421
+    },
+    {
+      "dcl_ms": 9,
+      "lcp_ms": 32,
+      "cls": 0,
+      "js_body_bytes": 152684,
+      "css_body_bytes": 7421
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "version": "manual-v1",
+  "pages": [
+    {
+      "title": "Compras y autorizaciones",
+      "facts": [
+        {
+          "topic": "compras menores",
+          "text": "El responsable de área aprueba las compras menores o iguales a 50 000 pesos.",
+          "questions": [
+            "¿Quién aprueba las compras menores?",
+            "¿Qué límite tienen las compras menores?"
+          ]
+        },
+        {
+          "topic": "compras mayores",
+          "text": "Finanzas autoriza las compras mayores a 50 000 pesos antes de emitir la orden.",
+          "questions": [
+            "¿Quién autoriza las compras mayores?",
+            "¿En qué momento se autorizan las compras mayores?"
+          ]
+        },
+        {
+          "topic": "cotizaciones",
+          "text": "Las compras superiores a 100 000 pesos requieren tres cotizaciones comparables.",
+          "questions": [
+            "¿Cuántas cotizaciones hacen falta para una compra superior a 100 000 pesos?",
+            "¿Qué pide el manual sobre cotizaciones comparables?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Proveedores",
+      "facts": [
+        {
+          "topic": "registro de proveedores",
+          "text": "El registro de proveedores se hace en el portal de abastecimiento.",
+          "questions": [
+            "¿Dónde se hace el registro de proveedores?",
+            "¿Qué portal se usa para el registro de proveedores?"
+          ]
+        },
+        {
+          "topic": "validación tributaria",
+          "text": "El equipo contable completa la validación tributaria del proveedor en dos días hábiles.",
+          "questions": [
+            "¿Quién completa la validación tributaria del proveedor?",
+            "¿Cuánto demora la validación tributaria de un proveedor?"
+          ]
+        },
+        {
+          "topic": "evaluación de proveedores",
+          "text": "La evaluación de proveedores ocurre al cierre de cada trimestre.",
+          "questions": [
+            "¿Cuándo se hace la evaluación de proveedores?",
+            "¿Con qué frecuencia ocurre la evaluación de proveedores?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Recepción",
+      "facts": [
+        {
+          "topic": "recepción de mercancía",
+          "text": "La recepción de mercancía se registra en el almacén central.",
+          "questions": [
+            "¿Dónde se registra la recepción de mercancía?",
+            "¿Qué almacén gestiona la recepción de mercancía?"
+          ]
+        },
+        {
+          "topic": "discrepancia de entrega",
+          "text": "Una discrepancia de entrega debe notificarse dentro de 48 horas.",
+          "questions": [
+            "¿Cuál es el plazo para notificar una discrepancia de entrega?",
+            "¿Cuántas horas hay para avisar una discrepancia de entrega?"
+          ]
+        },
+        {
+          "topic": "comprobante de recepción",
+          "text": "El comprobante de recepción se guarda durante cinco años.",
+          "questions": [
+            "¿Cuánto se guarda el comprobante de recepción?",
+            "¿Durante cuántos años conservar el comprobante de recepción?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Facturación",
+      "facts": [
+        {
+          "topic": "factura electrónica",
+          "text": "La factura electrónica se envía por el portal de pagos, en formato PDF.",
+          "questions": [
+            "¿Por dónde se envía una factura electrónica?",
+            "¿En qué formato se presenta la factura electrónica?"
+          ]
+        },
+        {
+          "topic": "pago estándar",
+          "text": "El pago estándar vence a los 30 días corridos de recibida la factura.",
+          "questions": [
+            "¿Cuándo vence el pago estándar?",
+            "¿Qué plazo tiene el pago estándar?"
+          ]
+        },
+        {
+          "topic": "nota de crédito",
+          "text": "La nota de crédito debe incluir el número de la factura original.",
+          "questions": [
+            "¿Qué número debe incluir una nota de crédito?",
+            "¿Con qué documento se vincula una nota de crédito?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Planificación",
+      "facts": [
+        {
+          "topic": "presupuesto anual",
+          "text": "El presupuesto anual se presenta el primer lunes de diciembre.",
+          "questions": [
+            "¿Cuándo se presenta el presupuesto anual?",
+            "¿Qué fecha tiene la presentación del presupuesto anual?"
+          ]
+        },
+        {
+          "topic": "proyección mensual",
+          "text": "La proyección mensual se carga antes del quinto día hábil.",
+          "questions": [
+            "¿Cuándo se carga la proyección mensual?",
+            "¿Qué plazo tiene la proyección mensual?"
+          ]
+        },
+        {
+          "topic": "ajuste extraordinario",
+          "text": "El ajuste extraordinario necesita la firma de Dirección General.",
+          "questions": [
+            "¿Quién firma un ajuste extraordinario?",
+            "¿Qué firma requiere un ajuste extraordinario?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Inventario",
+      "facts": [
+        {
+          "topic": "conteo cíclico",
+          "text": "El conteo cíclico del inventario se realiza cada miércoles.",
+          "questions": [
+            "¿Qué día se realiza el conteo cíclico del inventario?",
+            "¿Cuándo es el conteo cíclico?"
+          ]
+        },
+        {
+          "topic": "baja de activos",
+          "text": "La baja de activos la aprueba el comité patrimonial.",
+          "questions": [
+            "¿Quién aprueba la baja de activos?",
+            "¿Qué comité interviene en una baja de activos?"
+          ]
+        },
+        {
+          "topic": "traslado de equipos",
+          "text": "El traslado de equipos requiere una etiqueta de destino legible.",
+          "questions": [
+            "¿Qué etiqueta se exige en un traslado de equipos?",
+            "¿Qué necesita el traslado de equipos?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Viáticos",
+      "facts": [
+        {
+          "topic": "anticipo de viáticos",
+          "text": "El anticipo de viáticos se solicita tres días hábiles antes del viaje.",
+          "questions": [
+            "¿Cuándo se solicita el anticipo de viáticos?",
+            "¿Cuántos días antes se pide el anticipo de viáticos?"
+          ]
+        },
+        {
+          "topic": "rendición del viaje",
+          "text": "La rendición del viaje vence siete días después del regreso.",
+          "questions": [
+            "¿Cuándo vence la rendición del viaje?",
+            "¿Qué plazo tiene la rendición del viaje?"
+          ]
+        },
+        {
+          "topic": "alojamiento corporativo",
+          "text": "El alojamiento corporativo se reserva por medio de la agencia interna.",
+          "questions": [
+            "¿Quién gestiona el alojamiento corporativo?",
+            "¿Por dónde se reserva el alojamiento corporativo?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mantenimiento",
+      "facts": [
+        {
+          "topic": "mantenimiento preventivo",
+          "text": "El mantenimiento preventivo se programa el segundo sábado de cada mes.",
+          "questions": [
+            "¿Cuándo se programa el mantenimiento preventivo?",
+            "¿Qué sábado es el mantenimiento preventivo?"
+          ]
+        },
+        {
+          "topic": "repuestos críticos",
+          "text": "Los repuestos críticos se guardan en el depósito Norte.",
+          "questions": [
+            "¿Dónde se guardan los repuestos críticos?",
+            "¿Qué depósito guarda los repuestos críticos?"
+          ]
+        },
+        {
+          "topic": "orden de servicio",
+          "text": "La orden de servicio debe quedar firmada por el supervisor de turno.",
+          "questions": [
+            "¿Quién firma la orden de servicio?",
+            "¿Qué aprobación lleva la orden de servicio?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Archivo",
+      "facts": [
+        {
+          "topic": "contratos físicos",
+          "text": "Los contratos físicos se conservan en el archivo de la planta baja.",
+          "questions": [
+            "¿Dónde se conservan los contratos físicos?",
+            "¿En qué planta se guardan los contratos físicos?"
+          ]
+        },
+        {
+          "topic": "copia certificada",
+          "text": "Una copia certificada se solicita en Mesa de Entradas.",
+          "questions": [
+            "¿Dónde se solicita una copia certificada?",
+            "¿Qué oficina gestiona la copia certificada?"
+          ]
+        },
+        {
+          "topic": "consulta de archivo",
+          "text": "La consulta de archivo se atiende entre las 9 y las 15 horas.",
+          "questions": [
+            "¿Cuál es el horario de consulta de archivo?",
+            "¿En qué franja se atiende la consulta de archivo?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunicaciones",
+      "facts": [
+        {
+          "topic": "boletín interno",
+          "text": "El boletín interno se distribuye los viernes por correo institucional.",
+          "questions": [
+            "¿Cuándo se distribuye el boletín interno?",
+            "¿Por qué canal se distribuye el boletín interno?"
+          ]
+        },
+        {
+          "topic": "comunicado urgente",
+          "text": "Un comunicado urgente se difunde por el canal de alertas.",
+          "questions": [
+            "¿Por dónde se difunde un comunicado urgente?",
+            "¿Qué canal se usa para el comunicado urgente?"
+          ]
+        },
+        {
+          "topic": "solicitud de difusión",
+          "text": "La solicitud de difusión se presenta ante el equipo de Comunicación.",
+          "questions": [
+            "¿Ante quién se presenta una solicitud de difusión?",
+            "¿Qué equipo recibe una solicitud de difusión?"
+          ]
+        }
+      ]
+    }
+  ],
+  "absent": [
+    "¿Cuál es la capital de Kazajistán?",
+    "¿Cómo se ajusta la órbita de Neptuno?",
+    "¿Qué fórmula determina la densidad del osmio?",
+    "¿Quién ganó el maratón de Auckland?",
+    "¿Qué especies viven en el arrecife de Tubbataha?",
+    "¿Cómo se cambia una cuerda de violonchelo?",
+    "¿Cuál es el gentilicio de Reikiavik?",
+    "¿Cómo se poda un cerezo en flor?",
+    "¿Qué ingredientes lleva el ramen tonkotsu?",
+    "¿Cuál es la población de Valparaíso?",
+    "¿Cuándo llegó el Apolo 11 a la Luna?",
+    "¿Quién pintó Las Meninas?",
+    "¿Cuál es el diámetro de Marte?",
+    "¿Qué significa el signo de la integral?",
+    "¿Dónde nidifican los albatros errantes?",
+    "¿Cómo se forma el granito?",
+    "¿Quién compuso El amor brujo?",
+    "¿Cómo se calcula una hipotenusa?",
+    "¿Cuál es la distancia a Alfa Centauri?",
+    "¿Quién inventó el telégrafo eléctrico?"
+  ]
+}

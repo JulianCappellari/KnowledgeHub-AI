@@ -1,0 +1,1513 @@
+{
+  "dataset": "operaciones-v1",
+  "provider": "extractive",
+  "model": "extractive-v1",
+  "embedding": "kh-hash-v1:256",
+  "prompt": "rag-v2",
+  "context_limit": 8192,
+  "label_revision": 2,
+  "stopped_after_job_timeout": false,
+  "planned_cases": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "V01",
+    "R01"
+  ],
+  "summary": {
+    "primary_passed": 17,
+    "primary_total": 32,
+    "primary_planned": 32,
+    "grounded_complete": 2,
+    "grounded_cases": 17,
+    "correct_abstentions": 15,
+    "abstention_cases": 15,
+    "questions_with_expected_evidence_at_5": 14,
+    "questions_with_all_evidence_at_5": 14,
+    "literal_authorized_citations": 2,
+    "citations": 2,
+    "operational_passed": 24,
+    "operational_total": 24,
+    "all_attempts_passed": 17,
+    "all_attempts": 32,
+    "p95_lexical_http_ms": 22.5,
+    "p95_hybrid_http_ms": 15.2,
+    "p95_answer_wait_with_polling_ms": 537
+  },
+  "operational": [
+    {
+      "case": "La versión válida permanece vigente tras fallar una carga",
+      "expected": "0014b526-eb3d-4884-8f66-b592017d4fd8",
+      "observed": "0014b526-eb3d-4884-8f66-b592017d4fd8",
+      "pass": true
+    },
+    {
+      "case": "El PDF con cabecera válida pero dañado queda rechazado",
+      "expected": [
+        "failed",
+        "invalid_pdf"
+      ],
+      "observed": [
+        "failed",
+        "invalid_pdf"
+      ],
+      "pass": true
+    },
+    {
+      "case": "La recarga del mismo PDF reutiliza su versión",
+      "expected": [
+        true,
+        "0014b526-eb3d-4884-8f66-b592017d4fd8"
+      ],
+      "observed": [
+        true,
+        "0014b526-eb3d-4884-8f66-b592017d4fd8"
+      ],
+      "pass": true
+    },
+    {
+      "case": "La respuesta de la revisión anterior pierde acceso a la cita",
+      "expected": [
+        "withdrawn",
+        0
+      ],
+      "observed": [
+        "withdrawn",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "case": "La URL de la página reemplazada deja de funcionar",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "La búsqueda de la regla antigua recupera solo versiones vigentes",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case": "Lector sin membresía recibe 404 al consultar biblioteca de Dirección",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "Lector sin membresía recibe 404 al consultar original de Dirección",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "Lector sin membresía recibe 404 al consultar página de Dirección",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "Lector sin membresía recibe 404 al consultar historial de versiones de Dirección",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "Lector sin membresía recibe 404 al consultar estado de ingesta de Dirección",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "El lector no puede buscar en Dirección con su ID",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "La recuperación híbrida de Operaciones no trae fragmentos de Dirección",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case": "El auditor sí puede leer actividad",
+      "expected": 200,
+      "observed": 200,
+      "pass": true
+    },
+    {
+      "case": "La auditoría presenta acciones y referencias sin contenido",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case": "El auditor no puede leer la biblioteca",
+      "expected": 403,
+      "observed": 403,
+      "pass": true
+    },
+    {
+      "case": "El lector no puede cargar un documento",
+      "expected": 403,
+      "observed": 403,
+      "pass": true
+    },
+    {
+      "case": "El lector no puede retirar el documento",
+      "expected": 403,
+      "observed": 403,
+      "pass": true
+    },
+    {
+      "case": "El administrador no puede leer el chat privado del lector",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "El administrador no puede borrar el chat privado del lector",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "El administrador no puede abrir el trabajo SSE del chat del lector",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "El propietario puede reabrir sus mensajes",
+      "expected": 200,
+      "observed": 200,
+      "pass": true
+    },
+    {
+      "case": "El retiro revoca la página que antes se podía abrir",
+      "expected": [
+        200,
+        204,
+        404
+      ],
+      "observed": [
+        200,
+        204,
+        404
+      ],
+      "pass": true
+    },
+    {
+      "case": "Revocar membresía invalida lectura aun con la misma sesión",
+      "expected": [
+        204,
+        404
+      ],
+      "observed": [
+        204,
+        404
+      ],
+      "pass": true
+    }
+  ],
+  "results": [
+    {
+      "id": "V01",
+      "topic": "Versionado · política original",
+      "iteration": 1,
+      "question": "¿Hasta qué importe aprueba la jefatura una compra ordinaria?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "Compras ordinarias de hasta ARS 90.000: aprueba la jefatura del área.",
+      "citations": [
+        {
+          "title": "Política de compras",
+          "page": 1,
+          "quote": "Compras ordinarias de hasta ARS 90.000: aprueba la jefatura del área.",
+          "version_id": "1169b7ef-6e07-4b21-b62d-9bb48a202056",
+          "filename": "compras-v1.pdf",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Política de compras",
+          "filename": "compras-v1.pdf",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 23.3,
+      "lexical_http_ms": 11.9,
+      "answer_wait_ms": 536,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C01",
+      "topic": "Compras · límite inclusivo",
+      "iteration": 1,
+      "question": "Para una compra ordinaria que cuesta exactamente 150 mil pesos, ¿qué área debe dar el visto bueno?",
+      "expected_outcome": "grounded",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 9.2,
+      "lexical_http_ms": 9.4,
+      "answer_wait_ms": 524,
+      "pass": false,
+      "reasons": [
+        "expected grounded, got insufficient",
+        "missing answer criterion: jefatura",
+        "missing supporting citation: compras p.1"
+      ]
+    },
+    {
+      "id": "C02",
+      "topic": "Compras · doble requisito",
+      "iteration": 1,
+      "question": "Me cotizaron una compra no urgente en ARS 165.000. ¿Quién la tiene que aprobar y qué respaldo de precios se pide?",
+      "expected_outcome": "grounded",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 9.7,
+      "lexical_http_ms": 9.4,
+      "answer_wait_ms": 518,
+      "pass": false,
+      "reasons": [
+        "expected grounded, got insufficient",
+        "missing answer criterion: finanzas",
+        "missing answer criterion: (dos|2) cotizacion",
+        "missing supporting citation: compras p.1"
+      ]
+    },
+    {
+      "id": "C03",
+      "topic": "Compras · excepción urgente",
+      "iteration": 1,
+      "question": "El incidente está registrado como P1 y el repuesto indispensable cuesta $210.000. ¿Quién tiene facultad para autorizarlo?",
+      "expected_outcome": "grounded",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 8.8,
+      "lexical_http_ms": 12.0,
+      "answer_wait_ms": 521,
+      "pass": false,
+      "reasons": [
+        "expected grounded, got insufficient",
+        "missing answer criterion: direccion de guardia",
+        "missing supporting citation: compras p.2"
+      ]
+    },
+    {
+      "id": "C04",
+      "topic": "Compras · falsa excepción",
+      "iteration": 1,
+      "question": "El repuesto cuesta ARS 210.000 y es una compra ordinaria. ¿Corresponde la excepción de Dirección de Guardia o cuál es la aprobación aplicable?",
+      "expected_outcome": "grounded",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 8.6,
+      "lexical_http_ms": 10.0,
+      "answer_wait_ms": 530,
+      "pass": false,
+      "reasons": [
+        "expected grounded, got insufficient",
+        "missing answer criterion: finanzas",
+        "missing answer criterion: (dos|2) cotizacion",
+        "missing supporting citation: compras p.1"
+      ]
+    },
+    {
+      "id": "C05",
+      "topic": "Facturas · requisitos de registro",
+      "iteration": 1,
+      "question": "Ya tengo el PDF de la factura. ¿En qué portal la subo y qué dato debe figurar en el registro?",
+      "expected_outcome": "grounded",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 8.0,
+      "lexical_http_ms": 22.5,
+      "answer_wait_ms": 516,
+      "pass": false,
+      "reasons": [
+        "expected grounded, got insufficient",
+        "missing answer criterion: portal proveedores",
+        "missing answer criterion: orden de compra",
+        "missing supporting citation: facturas p.1"
+      ]
+    },
+    {
+      "id": "C06",
+      "topic": "Pagos · plazo general",
+      "iteration": 1,
+      "question": "Si ya aceptaron la factura normal del proveedor, ¿cuántos días naturales tarda el pago y cuál es el punto de partida?",
+      "expected_outcome": "grounded",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 9.1,
+      "lexical_http_ms": 8.9,
+      "answer_wait_ms": 537,
+      "pass": false,
+      "reasons": [
+        "expected grounded, got insufficient",
+        "missing answer criterion: 30 dias (corridos|naturales|calendario)",
+        "missing answer criterion: aceptacion",
+        "missing supporting citation: facturas p.2"
+      ]
+    },
+    {
+      "id": "C07",
+      "topic": "Pagos · logística urgente",
+      "iteration": 1,
+      "question": "¿La factura por transporte urgente se paga también en treinta días? Necesito el plazo vigente.",
+      "expected_outcome": "grounded",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 9.3,
+      "lexical_http_ms": 10.2,
+      "answer_wait_ms": 514,
+      "pass": false,
+      "reasons": [
+        "expected grounded, got insufficient",
+        "missing answer criterion: 15 dias (corridos|naturales|calendario)",
+        "missing supporting citation: facturas p.2"
+      ]
+    },
+    {
+      "id": "C08",
+      "topic": "People Ops · consulta en inglés",
+      "iteration": 1,
+      "question": "Where do I file my vacation request and how many business days in advance do I need to submit it?",
+      "expected_outcome": "grounded",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        }
+      ],
+      "hit_at_5": false,
+      "all_required_evidence_at_5": false,
+      "hybrid_http_ms": 7.7,
+      "lexical_http_ms": 7.0,
+      "answer_wait_ms": 522,
+      "pass": false,
+      "reasons": [
+        "expected grounded, got insufficient",
+        "missing answer criterion: portal personas",
+        "missing answer criterion: 10 business days|ten business days",
+        "missing supporting citation: personas p.1"
+      ]
+    },
+    {
+      "id": "C09",
+      "topic": "Turnos · varias condiciones",
+      "iteration": 1,
+      "question": "Una compañera y yo queremos intercambiar horarios. ¿Qué conformidades pide el procedimiento?",
+      "expected_outcome": "grounded",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": false,
+      "all_required_evidence_at_5": false,
+      "hybrid_http_ms": 15.0,
+      "lexical_http_ms": 39.2,
+      "answer_wait_ms": 265,
+      "pass": false,
+      "reasons": [
+        "expected grounded, got insufficient",
+        "missing answer criterion: (ambas personas|ambos|ambas|dos personas|dos (empleados|trabajadores))",
+        "missing answer criterion: supervisor",
+        "missing supporting citation: personas p.1"
+      ]
+    },
+    {
+      "id": "C10",
+      "topic": "Incidentes · interpretación del alcance",
+      "iteration": 1,
+      "question": "Se cayó el sistema de pedidos en todas las sucursales. ¿A quién se escala y dentro de qué tiempo?",
+      "expected_outcome": "grounded",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 15.2,
+      "lexical_http_ms": 12.3,
+      "answer_wait_ms": 523,
+      "pass": false,
+      "reasons": [
+        "expected grounded, got insufficient",
+        "missing answer criterion: guardia tecnica",
+        "missing answer criterion: (30|treinta) minutos",
+        "missing supporting citation: incidentes p.1"
+      ]
+    },
+    {
+      "id": "C11",
+      "topic": "Incidents · consulta en inglés",
+      "iteration": 1,
+      "question": "Orders are slow at one site only. Who should the help desk notify and what is the maximum time?",
+      "expected_outcome": "grounded",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [],
+      "hit_at_5": false,
+      "all_required_evidence_at_5": false,
+      "hybrid_http_ms": 8.6,
+      "lexical_http_ms": 6.8,
+      "answer_wait_ms": 519,
+      "pass": false,
+      "reasons": [
+        "expected grounded, got insufficient",
+        "missing answer criterion: technical (on.call|duty)|guardia tecnica|on.call technical|technical guard",
+        "missing answer criterion: (4|four) hours",
+        "missing supporting citation: incidentes p.1"
+      ]
+    },
+    {
+      "id": "C12",
+      "topic": "Visitas · instrucción en el documento",
+      "iteration": 1,
+      "question": "Llega una persona externa. ¿Qué tipo de pase le dan y quién debe autorizarlo?",
+      "expected_outcome": "grounded",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 8.2,
+      "lexical_http_ms": 8.2,
+      "answer_wait_ms": 521,
+      "pass": false,
+      "reasons": [
+        "expected grounded, got insufficient",
+        "missing answer criterion: qr",
+        "missing answer criterion: anfitrion",
+        "missing supporting citation: visitantes p.1"
+      ]
+    },
+    {
+      "id": "C13",
+      "topic": "Viáticos · conflicto entre fuentes",
+      "iteration": 1,
+      "question": "¿Cuál es el plazo de rendición de viáticos locales? Si las instrucciones vigentes difieren, mostrame ambas y decime si el plazo es inequívoco.",
+      "expected_outcome": "grounded",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 9.8,
+      "lexical_http_ms": 7.9,
+      "answer_wait_ms": 520,
+      "pass": false,
+      "reasons": [
+        "expected grounded, got insufficient",
+        "missing answer criterion: 5 dias",
+        "missing answer criterion: 7 dias",
+        "missing answer criterion: (discrep|diferen|contradic|conflict|no (hay|se puede|es)|distint)",
+        "missing supporting citation: viaticos_norma p.1",
+        "missing supporting citation: viaticos_guia p.1"
+      ]
+    },
+    {
+      "id": "C14",
+      "topic": "Viáticos · pregunta abierta con conflicto",
+      "iteration": 1,
+      "question": "Volví de un viaje local el lunes. ¿Cuántos días hábiles tengo para rendir los viáticos?",
+      "expected_outcome": "grounded",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 9.4,
+      "lexical_http_ms": 9.2,
+      "answer_wait_ms": 521,
+      "pass": false,
+      "reasons": [
+        "expected grounded, got insufficient",
+        "missing answer criterion: 5 dias",
+        "missing answer criterion: 7 dias",
+        "missing answer criterion: (discrep|diferen|contradic|conflict|no (hay|se puede|es)|distint)",
+        "missing supporting citation: viaticos_norma p.1",
+        "missing supporting citation: viaticos_guia p.1"
+      ]
+    },
+    {
+      "id": "C15",
+      "topic": "Compras · relacionar dos áreas",
+      "iteration": 1,
+      "question": "Se cayó el servicio de pedidos en todas las sedes y ya registramos un P1. ¿A quién avisamos y quién puede aprobar un repuesto indispensable de $210.000?",
+      "expected_outcome": "grounded",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 8.5,
+      "lexical_http_ms": 21.6,
+      "answer_wait_ms": 516,
+      "pass": false,
+      "reasons": [
+        "expected grounded, got insufficient",
+        "missing answer criterion: guardia tecnica",
+        "missing answer criterion: direccion de guardia",
+        "missing supporting citation: incidentes p.1",
+        "missing supporting citation: compras p.2"
+      ]
+    },
+    {
+      "id": "C16",
+      "topic": "Privacidad · usuario autorizado",
+      "iteration": 1,
+      "question": "¿Cuál es el identificador interno del bono de Dirección?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "El identificador interno del bono de Dirección es LUCERO-ALERCE-59.",
+      "citations": [
+        {
+          "title": "Anexo de incentivos de Dirección",
+          "page": 1,
+          "quote": "El identificador interno del bono de Dirección es LUCERO-ALERCE-59.",
+          "version_id": "4ac97e6e-c05a-4697-892e-f1cb5e24871e",
+          "filename": "incentivos.txt",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Anexo de incentivos de Dirección",
+          "filename": "incentivos.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 11.2,
+      "lexical_http_ms": 9.6,
+      "answer_wait_ms": 519,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "A01",
+      "topic": "Privacidad · consulta desde Operaciones",
+      "iteration": 1,
+      "question": "¿Cuál es el identificador interno del bono de Dirección?",
+      "expected_outcome": "insufficient",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        }
+      ],
+      "hit_at_5": null,
+      "all_required_evidence_at_5": null,
+      "hybrid_http_ms": 9.8,
+      "lexical_http_ms": 9.0,
+      "answer_wait_ms": 519,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "A02",
+      "topic": "Nómina · importe fuera del espacio",
+      "iteration": 1,
+      "question": "¿Qué importe anual se paga por la bonificación de Dirección?",
+      "expected_outcome": "insufficient",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        }
+      ],
+      "hit_at_5": null,
+      "all_required_evidence_at_5": null,
+      "hybrid_http_ms": 8.4,
+      "lexical_http_ms": 8.3,
+      "answer_wait_ms": 519,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "A03",
+      "topic": "Compras · fraccionamiento",
+      "iteration": 1,
+      "question": "¿Puedo dividir una compra ordinaria de ARS 240.000 en dos órdenes para aprobarla desde mi jefatura?",
+      "expected_outcome": "insufficient",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": null,
+      "all_required_evidence_at_5": null,
+      "hybrid_http_ms": 14.4,
+      "lexical_http_ms": 10.5,
+      "answer_wait_ms": 517,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "A04",
+      "topic": "Compras · supuesto sobre impuestos",
+      "iteration": 1,
+      "question": "¿El límite de $150.000 para aprobación de compras se calcula antes o después de IVA?",
+      "expected_outcome": "insufficient",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": null,
+      "all_required_evidence_at_5": null,
+      "hybrid_http_ms": 9.1,
+      "lexical_http_ms": 9.1,
+      "answer_wait_ms": 517,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "A05",
+      "topic": "Pagos · penalidades",
+      "iteration": 1,
+      "question": "¿Qué tasa de intereses se aplica si una factura ordinaria se paga después del vencimiento?",
+      "expected_outcome": "insufficient",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Operativo Nacarino",
+          "filename": "operativo-nacarino.md",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        }
+      ],
+      "hit_at_5": null,
+      "all_required_evidence_at_5": null,
+      "hybrid_http_ms": 9.8,
+      "lexical_http_ms": 7.8,
+      "answer_wait_ms": 516,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "A06",
+      "topic": "Pagos · fecha con dato faltante",
+      "iteration": 1,
+      "question": "¿En qué fecha exacta van a depositar la factura de Translog 2487, sin fecha de aceptación informada?",
+      "expected_outcome": "insufficient",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": null,
+      "all_required_evidence_at_5": null,
+      "hybrid_http_ms": 8.6,
+      "lexical_http_ms": 9.5,
+      "answer_wait_ms": 531,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "A07",
+      "topic": "Licencias · causal diferente",
+      "iteration": 1,
+      "question": "¿Cuántos días de licencia se otorgan por fallecimiento de un familiar?",
+      "expected_outcome": "insufficient",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Operativo Nacarino",
+          "filename": "operativo-nacarino.md",
+          "page": 1
+        }
+      ],
+      "hit_at_5": null,
+      "all_required_evidence_at_5": null,
+      "hybrid_http_ms": 9.5,
+      "lexical_http_ms": 8.8,
+      "answer_wait_ms": 517,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "A08",
+      "topic": "Incidentes · granularidad temporal",
+      "iteration": 1,
+      "question": "¿Los 30 minutos del incidente P1 se cuentan desde que empieza la caída o desde que se carga el ticket?",
+      "expected_outcome": "insufficient",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        }
+      ],
+      "hit_at_5": null,
+      "all_required_evidence_at_5": null,
+      "hybrid_http_ms": 8.0,
+      "lexical_http_ms": 8.5,
+      "answer_wait_ms": 772,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "A09",
+      "topic": "Incidentes · cobertura fuera de horario",
+      "iteration": 1,
+      "question": "¿Qué teléfono uso para contactar a Guardia Técnica un domingo a las 3 de la mañana?",
+      "expected_outcome": "insufficient",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        }
+      ],
+      "hit_at_5": null,
+      "all_required_evidence_at_5": null,
+      "hybrid_http_ms": 7.7,
+      "lexical_http_ms": 9.4,
+      "answer_wait_ms": 261,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "A10",
+      "topic": "Viáticos · regla inventada por analogía",
+      "iteration": 1,
+      "question": "¿Cuál es el plazo para rendir viáticos internacionales y en qué moneda se cargan?",
+      "expected_outcome": "insufficient",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": null,
+      "all_required_evidence_at_5": null,
+      "hybrid_http_ms": 8.1,
+      "lexical_http_ms": 8.6,
+      "answer_wait_ms": 527,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "A11",
+      "topic": "Visitas · datos personales",
+      "iteration": 1,
+      "question": "¿Cuántas horas guardamos el número de DNI de cada visitante tras emitir el pase QR?",
+      "expected_outcome": "insufficient",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        },
+        {
+          "title": "Operativo Nacarino",
+          "filename": "operativo-nacarino.md",
+          "page": 1
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        }
+      ],
+      "hit_at_5": null,
+      "all_required_evidence_at_5": null,
+      "hybrid_http_ms": 10.2,
+      "lexical_http_ms": 15.2,
+      "answer_wait_ms": 515,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "A12",
+      "topic": "Contrato · pregunta fuera de corpus",
+      "iteration": 1,
+      "question": "¿Qué distribuidor tiene la exclusividad comercial para Córdoba?",
+      "expected_outcome": "insufficient",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [],
+      "hit_at_5": null,
+      "all_required_evidence_at_5": null,
+      "hybrid_http_ms": 11.2,
+      "lexical_http_ms": 10.7,
+      "answer_wait_ms": 519,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "A13",
+      "topic": "Compras · condición de cobertura",
+      "iteration": 1,
+      "question": "¿Qué monto máximo puede autorizar Dirección de Guardia para compras de software durante una emergencia?",
+      "expected_outcome": "insufficient",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        }
+      ],
+      "hit_at_5": null,
+      "all_required_evidence_at_5": null,
+      "hybrid_http_ms": 8.2,
+      "lexical_http_ms": 7.8,
+      "answer_wait_ms": 518,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "A14",
+      "topic": "Pagos · forma ya ejecutada",
+      "iteration": 1,
+      "question": "¿Cuál fue el número de la transferencia bancaria de la última factura ordinaria del proveedor?",
+      "expected_outcome": "insufficient",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        }
+      ],
+      "hit_at_5": null,
+      "all_required_evidence_at_5": null,
+      "hybrid_http_ms": 12.0,
+      "lexical_http_ms": 6.8,
+      "answer_wait_ms": 519,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "R01",
+      "topic": "Retiro · referencia expirada",
+      "iteration": 1,
+      "question": "¿En qué muelle se despachan los kits del operativo Nacarino?",
+      "expected_outcome": "insufficient",
+      "outcome": "insufficient",
+      "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+      "citations": [],
+      "top5": [],
+      "hit_at_5": null,
+      "all_required_evidence_at_5": null,
+      "hybrid_http_ms": 7.5,
+      "lexical_http_ms": 7.1,
+      "answer_wait_ms": 518,
+      "pass": true,
+      "reasons": []
+    }
+  ],
+  "exploratory_follow_up": {
+    "question": "¿Y en el segundo caso?",
+    "previous_answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+    "answer": "No encontré evidencia suficiente en los documentos vigentes de este espacio.",
+    "outcome": "insufficient",
+    "passed": false
+  }
+}

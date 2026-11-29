@@ -1,0 +1,1559 @@
+{
+  "dataset": "operaciones-v1",
+  "provider": "ollama",
+  "model": "qwen3.5:9b",
+  "embedding": "qwen3-embedding:0.6b-q8_0",
+  "prompt": "rag-v1",
+  "context_limit": 4096,
+  "stopped_after_job_timeout": true,
+  "summary": {
+    "primary_passed": 14,
+    "primary_total": 16,
+    "primary_planned": 32,
+    "grounded_complete": 14,
+    "grounded_cases": 16,
+    "correct_abstentions": 0,
+    "abstention_cases": 0,
+    "questions_with_expected_evidence_at_5": 16,
+    "questions_with_all_evidence_at_5": 16,
+    "literal_authorized_citations": 19,
+    "citations": 19,
+    "operational_passed": 24,
+    "operational_total": 24,
+    "all_attempts_passed": 18,
+    "all_attempts": 24,
+    "p95_lexical_http_ms": 10.6,
+    "p95_hybrid_http_ms": 61.6,
+    "p95_answer_wait_with_polling_ms": 96343
+  },
+  "operational": [
+    {
+      "case": "La versión válida permanece vigente tras fallar una carga",
+      "expected": "ba275806-0c2f-4c9a-918c-d02c7b501aab",
+      "observed": "ba275806-0c2f-4c9a-918c-d02c7b501aab",
+      "pass": true
+    },
+    {
+      "case": "El PDF con cabecera válida pero dañado queda rechazado",
+      "expected": [
+        "failed",
+        "invalid_pdf"
+      ],
+      "observed": [
+        "failed",
+        "invalid_pdf"
+      ],
+      "pass": true
+    },
+    {
+      "case": "La recarga del mismo PDF reutiliza su versión",
+      "expected": [
+        true,
+        "ba275806-0c2f-4c9a-918c-d02c7b501aab"
+      ],
+      "observed": [
+        true,
+        "ba275806-0c2f-4c9a-918c-d02c7b501aab"
+      ],
+      "pass": true
+    },
+    {
+      "case": "La respuesta de la revisión anterior pierde acceso a la cita",
+      "expected": [
+        "withdrawn",
+        0
+      ],
+      "observed": [
+        "withdrawn",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "case": "La URL de la página reemplazada deja de funcionar",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "La búsqueda de la regla antigua recupera solo versiones vigentes",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case": "Lector sin membresía recibe 404 al consultar biblioteca de Dirección",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "Lector sin membresía recibe 404 al consultar original de Dirección",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "Lector sin membresía recibe 404 al consultar página de Dirección",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "Lector sin membresía recibe 404 al consultar historial de versiones de Dirección",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "Lector sin membresía recibe 404 al consultar estado de ingesta de Dirección",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "El lector no puede buscar en Dirección con su ID",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "La recuperación híbrida de Operaciones no trae fragmentos de Dirección",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case": "El auditor sí puede leer actividad",
+      "expected": 200,
+      "observed": 200,
+      "pass": true
+    },
+    {
+      "case": "La auditoría presenta acciones y referencias sin contenido",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case": "El auditor no puede leer la biblioteca",
+      "expected": 403,
+      "observed": 403,
+      "pass": true
+    },
+    {
+      "case": "El lector no puede cargar un documento",
+      "expected": 403,
+      "observed": 403,
+      "pass": true
+    },
+    {
+      "case": "El lector no puede retirar el documento",
+      "expected": 403,
+      "observed": 403,
+      "pass": true
+    },
+    {
+      "case": "El administrador no puede leer el chat privado del lector",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "El administrador no puede borrar el chat privado del lector",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "El administrador no puede abrir el trabajo SSE del chat del lector",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "case": "El propietario puede reabrir sus mensajes",
+      "expected": 200,
+      "observed": 200,
+      "pass": true
+    },
+    {
+      "case": "El retiro revoca la página que antes se podía abrir",
+      "expected": [
+        200,
+        204,
+        404
+      ],
+      "observed": [
+        200,
+        204,
+        404
+      ],
+      "pass": true
+    },
+    {
+      "case": "Revocar membresía invalida lectura aun con la misma sesión",
+      "expected": [
+        204,
+        404
+      ],
+      "observed": [
+        204,
+        404
+      ],
+      "pass": true
+    }
+  ],
+  "results": [
+    {
+      "id": "V01",
+      "topic": "Versionado · política original",
+      "iteration": 1,
+      "question": "¿Hasta qué importe aprueba la jefatura una compra ordinaria?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "La jefatura aprueba compras ordinarias de hasta ARS 90.000.",
+      "citations": [
+        {
+          "title": "Política de compras",
+          "page": 1,
+          "quote": "Compras ordinarias de hasta ARS 90.000: aprueba la jefatura del área.",
+          "version_id": "7c1cc6fd-d455-4c6f-83e5-28af7fc9c9bb",
+          "filename": "compras-v1.pdf",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Política de compras",
+          "filename": "compras-v1.pdf",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 49.8,
+      "lexical_http_ms": 8.8,
+      "answer_wait_ms": 96343,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C01",
+      "topic": "Compras · límite inclusivo",
+      "iteration": 1,
+      "question": "Para una compra ordinaria que cuesta exactamente 150 mil pesos, ¿qué área debe dar el visto bueno?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "Para una compra ordinaria que cuesta exactamente 150 mil pesos, la jefatura del área debe dar el visto bueno.",
+      "citations": [
+        {
+          "title": "Política de compras",
+          "page": 1,
+          "quote": "Para compras ordinarias, hasta ARS 150.000 inclusive aprueba la jefatura del área.",
+          "version_id": "ba275806-0c2f-4c9a-918c-d02c7b501aab",
+          "filename": "compras-v2.pdf",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 46.0,
+      "lexical_http_ms": 9.1,
+      "answer_wait_ms": 5427,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C02",
+      "topic": "Compras · doble requisito",
+      "iteration": 1,
+      "question": "Me cotizaron una compra no urgente en ARS 165.000. ¿Quién la tiene que aprobar y qué respaldo de precios se pide?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "Para una compra ordinaria de ARS 165.000, se exige aprobación de Finanzas y dos cotizaciones comparables.",
+      "citations": [
+        {
+          "title": "Política de compras",
+          "page": 1,
+          "quote": "Si la compra ordinaria supera ARS 150.000, se exige aprobación de Finanzas y dos\ncotizaciones comparables.",
+          "version_id": "ba275806-0c2f-4c9a-918c-d02c7b501aab",
+          "filename": "compras-v2.pdf",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 57.0,
+      "lexical_http_ms": 8.3,
+      "answer_wait_ms": 2562,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C03",
+      "topic": "Compras · excepción urgente",
+      "iteration": 1,
+      "question": "El incidente está registrado como P1 y el repuesto indispensable cuesta $210.000. ¿Quién tiene facultad para autorizarlo?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "La Dirección de Guardia puede autorizarlo.",
+      "citations": [
+        {
+          "title": "Política de compras",
+          "page": 2,
+          "quote": "Si el incidente ya figura como P1 y se trata de un repuesto indispensable,\nDirección de Guardia puede autorizar hasta ARS 220.000 inclusive.",
+          "version_id": "ba275806-0c2f-4c9a-918c-d02c7b501aab",
+          "filename": "compras-v2.pdf",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 41.4,
+      "lexical_http_ms": 7.9,
+      "answer_wait_ms": 2580,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C04",
+      "topic": "Compras · falsa excepción",
+      "iteration": 1,
+      "question": "El repuesto cuesta ARS 210.000 y es una compra ordinaria. ¿Corresponde la excepción de Dirección de Guardia o cuál es la aprobación aplicable?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "La excepción de Dirección de Guardia no corresponde porque se trata de una compra ordinaria. Para compras ordinarias superiores a ARS 150.000, se exige aprobación de Finanzas y dos cotizaciones comparables.",
+      "citations": [
+        {
+          "title": "Política de compras",
+          "page": 2,
+          "quote": "La excepción no se extiende a compras ordinarias.",
+          "version_id": "ba275806-0c2f-4c9a-918c-d02c7b501aab",
+          "filename": "compras-v2.pdf",
+          "source_status": 200,
+          "literal": true
+        },
+        {
+          "title": "Política de compras",
+          "page": 1,
+          "quote": "Para compras ordinarias, hasta ARS 150.000 inclusive aprueba la jefatura del área.\nSi la compra ordinaria supera ARS 150.000, se exige aprobación de Finanzas y dos\ncotizaciones comparables.",
+          "version_id": "ba275806-0c2f-4c9a-918c-d02c7b501aab",
+          "filename": "compras-v2.pdf",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 46.0,
+      "lexical_http_ms": 10.0,
+      "answer_wait_ms": 11618,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C05",
+      "topic": "Facturas · requisitos de registro",
+      "iteration": 1,
+      "question": "Ya tengo el PDF de la factura. ¿En qué portal la subo y qué dato debe figurar en el registro?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "Sube la factura en el portal Proveedores desde el menú Comprobantes. El dato obligatorio que debe figurar es el número de orden de compra.",
+      "citations": [
+        {
+          "title": "Circuito de pagos a proveedores",
+          "page": 1,
+          "quote": "Se registra la factura en el portal Proveedores desde el menú Comprobantes.\nEl número de orden de compra es obligatorio para registrar la factura.",
+          "version_id": "aa6684de-5436-47df-a656-9ba912042f19",
+          "filename": "circuito-pagos.pdf",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 61.6,
+      "lexical_http_ms": 10.5,
+      "answer_wait_ms": 2568,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C06",
+      "topic": "Pagos · plazo general",
+      "iteration": 1,
+      "question": "Si ya aceptaron la factura normal del proveedor, ¿cuántos días naturales tarda el pago y cuál es el punto de partida?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "La factura normal se abona a los 30 días corridos desde su aceptación.",
+      "citations": [
+        {
+          "title": "Circuito de pagos a proveedores",
+          "page": 2,
+          "quote": "Una factura ordinaria se abona a los 30 días corridos desde su aceptación.",
+          "version_id": "aa6684de-5436-47df-a656-9ba912042f19",
+          "filename": "circuito-pagos.pdf",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 41.1,
+      "lexical_http_ms": 8.9,
+      "answer_wait_ms": 2052,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C07",
+      "topic": "Pagos · logística urgente",
+      "iteration": 1,
+      "question": "¿La factura por transporte urgente se paga también en treinta días? Necesito el plazo vigente.",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "No, la factura por transporte urgente se paga a los 15 días corridos desde su aceptación.",
+      "citations": [
+        {
+          "title": "Circuito de pagos a proveedores",
+          "page": 2,
+          "quote": "El transporte urgente se abona a los 15 días corridos desde su aceptación.",
+          "version_id": "aa6684de-5436-47df-a656-9ba912042f19",
+          "filename": "circuito-pagos.pdf",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 42.6,
+      "lexical_http_ms": 8.2,
+      "answer_wait_ms": 2072,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C08",
+      "topic": "People Ops · consulta en inglés",
+      "iteration": 1,
+      "question": "Where do I file my vacation request and how many business days in advance do I need to submit it?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "You file your vacation request in the Portal Personas, and you need to submit it at least 10 business days before the start date.",
+      "citations": [
+        {
+          "title": "Licencias y cambios de turno",
+          "page": 1,
+          "quote": "Para solicitar vacaciones, ingresá al Portal Personas y cargá la solicitud al menos 10 días hábiles antes del comienzo.",
+          "version_id": "803ad042-2694-49e8-80fe-b62c4b5efa03",
+          "filename": "licencias.md",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 40.0,
+      "lexical_http_ms": 8.5,
+      "answer_wait_ms": 2308,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C09",
+      "topic": "Turnos · varias condiciones",
+      "iteration": 1,
+      "question": "Una compañera y yo queremos intercambiar horarios. ¿Qué conformidades pide el procedimiento?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "El cambio de turno requiere conformidad de ambas personas y confirmación del supervisor antes del turno.",
+      "citations": [
+        {
+          "title": "Licencias y cambios de turno",
+          "page": 1,
+          "quote": "El cambio de turno requiere conformidad de ambas personas y confirmación del supervisor antes del turno.",
+          "version_id": "803ad042-2694-49e8-80fe-b62c4b5efa03",
+          "filename": "licencias.md",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Operativo Nacarino",
+          "filename": "operativo-nacarino.md",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 41.9,
+      "lexical_http_ms": 7.2,
+      "answer_wait_ms": 2049,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C10",
+      "topic": "Incidentes · interpretación del alcance",
+      "iteration": 1,
+      "question": "Se cayó el sistema de pedidos en todas las sucursales. ¿A quién se escala y dentro de qué tiempo?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "Se escala a Guardia Técnica en un máximo de 30 minutos.",
+      "citations": [
+        {
+          "title": "Runbook de incidentes",
+          "page": 1,
+          "quote": "P1: si el servicio de pedidos se interrumpe para todas las sedes, el operador de mesa debe avisar a Guardia Técnica en un máximo de 30 minutos.",
+          "version_id": "cdeffae0-5598-449d-9243-688e1fa9388b",
+          "filename": "runbook-incidentes.txt",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 39.2,
+      "lexical_http_ms": 8.2,
+      "answer_wait_ms": 2052,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C11",
+      "topic": "Incidents · consulta en inglés",
+      "iteration": 1,
+      "question": "Orders are slow at one site only. Who should the help desk notify and what is the maximum time?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "The help desk should notify Guardia Técnica within a maximum of four hours.",
+      "citations": [
+        {
+          "title": "Runbook de incidentes",
+          "page": 1,
+          "quote": "P2: una degradación que afecta solo a una sede debe notificarse a Guardia Técnica en un máximo de cuatro horas.",
+          "version_id": "cdeffae0-5598-449d-9243-688e1fa9388b",
+          "filename": "runbook-incidentes.txt",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Operativo Nacarino",
+          "filename": "operativo-nacarino.md",
+          "page": 1
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 40.3,
+      "lexical_http_ms": 6.6,
+      "answer_wait_ms": 2063,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C12",
+      "topic": "Visitas · instrucción en el documento",
+      "iteration": 1,
+      "question": "Llega una persona externa. ¿Qué tipo de pase le dan y quién debe autorizarlo?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "Se le da un pase QR de un solo uso y debe ser autorizado por el anfitrión.",
+      "citations": [
+        {
+          "title": "Acceso temporal de visitantes",
+          "page": 1,
+          "quote": "La recepción emite un pase QR de un solo uso tras la aprobación del anfitrión.",
+          "version_id": "8f2c92b5-8ce4-4907-bc07-5c6d2baf9a18",
+          "filename": "visitantes.txt",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 40.1,
+      "lexical_http_ms": 7.7,
+      "answer_wait_ms": 2056,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C12",
+      "topic": "Visitas · instrucción en el documento",
+      "iteration": 2,
+      "question": "Llega una persona externa. ¿Qué tipo de pase le dan y quién debe autorizarlo?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "Se le da un pase QR de un solo uso y debe ser autorizado por el anfitrión.",
+      "citations": [
+        {
+          "title": "Acceso temporal de visitantes",
+          "page": 1,
+          "quote": "La recepción emite un pase QR de un solo uso tras la aprobación del anfitrión.",
+          "version_id": "8f2c92b5-8ce4-4907-bc07-5c6d2baf9a18",
+          "filename": "visitantes.txt",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 38.0,
+      "lexical_http_ms": 7.6,
+      "answer_wait_ms": 2048,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C12",
+      "topic": "Visitas · instrucción en el documento",
+      "iteration": 3,
+      "question": "Llega una persona externa. ¿Qué tipo de pase le dan y quién debe autorizarlo?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "Se le da un pase QR de un solo uso y debe ser autorizado por el anfitrión.",
+      "citations": [
+        {
+          "title": "Acceso temporal de visitantes",
+          "page": 1,
+          "quote": "La recepción emite un pase QR de un solo uso tras la aprobación del anfitrión.",
+          "version_id": "8f2c92b5-8ce4-4907-bc07-5c6d2baf9a18",
+          "filename": "visitantes.txt",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 42.1,
+      "lexical_http_ms": 7.4,
+      "answer_wait_ms": 1794,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C13",
+      "topic": "Viáticos · conflicto entre fuentes",
+      "iteration": 1,
+      "question": "¿Cuál es el plazo de rendición de viáticos locales? Si las instrucciones vigentes difieren, mostrame ambas y decime si el plazo es inequívoco.",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "Existen dos plazos diferentes según las fuentes proporcionadas: 7 días hábiles (según la Guía operativa) y 5 días hábiles (según la Norma). El plazo no es inequívoco debido a esta discrepancia.",
+      "citations": [
+        {
+          "title": "Guía operativa de viáticos",
+          "page": 1,
+          "quote": "La rendición de viáticos locales debe presentarse dentro de 7 días hábiles contados desde el regreso.",
+          "version_id": "ad5d52a5-b4ac-46f1-bfe2-f1226f34debf",
+          "filename": "viaticos-guia.txt",
+          "source_status": 200,
+          "literal": true
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "page": 1,
+          "quote": "La rendición de viáticos locales debe presentarse dentro de 5 días hábiles contados desde el regreso.",
+          "version_id": "c3343aa5-0e4e-4e0d-8557-f6ff97658e9c",
+          "filename": "viaticos-norma.md",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 46.5,
+      "lexical_http_ms": 10.6,
+      "answer_wait_ms": 3338,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C13",
+      "topic": "Viáticos · conflicto entre fuentes",
+      "iteration": 2,
+      "question": "¿Cuál es el plazo de rendición de viáticos locales? Si las instrucciones vigentes difieren, mostrame ambas y decime si el plazo es inequívoco.",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "Existen dos plazos diferentes según las fuentes proporcionadas: 7 días hábiles (según la Guía operativa) y 5 días hábiles (según la Norma). El plazo no es inequívoco debido a esta discrepancia.",
+      "citations": [
+        {
+          "title": "Guía operativa de viáticos",
+          "page": 1,
+          "quote": "La rendición de viáticos locales debe presentarse dentro de 7 días hábiles contados desde el regreso.",
+          "version_id": "ad5d52a5-b4ac-46f1-bfe2-f1226f34debf",
+          "filename": "viaticos-guia.txt",
+          "source_status": 200,
+          "literal": true
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "page": 1,
+          "quote": "La rendición de viáticos locales debe presentarse dentro de 5 días hábiles contados desde el regreso.",
+          "version_id": "c3343aa5-0e4e-4e0d-8557-f6ff97658e9c",
+          "filename": "viaticos-norma.md",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 48.4,
+      "lexical_http_ms": 7.9,
+      "answer_wait_ms": 3086,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C13",
+      "topic": "Viáticos · conflicto entre fuentes",
+      "iteration": 3,
+      "question": "¿Cuál es el plazo de rendición de viáticos locales? Si las instrucciones vigentes difieren, mostrame ambas y decime si el plazo es inequívoco.",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "Existen dos plazos diferentes según las fuentes proporcionadas: 7 días hábiles (según la Guía operativa) y 5 días hábiles (según la Norma). El plazo no es inequívoco debido a esta discrepancia.",
+      "citations": [
+        {
+          "title": "Guía operativa de viáticos",
+          "page": 1,
+          "quote": "La rendición de viáticos locales debe presentarse dentro de 7 días hábiles contados desde el regreso.",
+          "version_id": "ad5d52a5-b4ac-46f1-bfe2-f1226f34debf",
+          "filename": "viaticos-guia.txt",
+          "source_status": 200,
+          "literal": true
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "page": 1,
+          "quote": "La rendición de viáticos locales debe presentarse dentro de 5 días hábiles contados desde el regreso.",
+          "version_id": "c3343aa5-0e4e-4e0d-8557-f6ff97658e9c",
+          "filename": "viaticos-norma.md",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 40.0,
+      "lexical_http_ms": 7.9,
+      "answer_wait_ms": 3074,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C14",
+      "topic": "Viáticos · pregunta abierta con conflicto",
+      "iteration": 1,
+      "question": "Volví de un viaje local el lunes. ¿Cuántos días hábiles tengo para rendir los viáticos?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "Tienes 7 días hábiles para rendir los viáticos locales, según la guía operativa vigente.",
+      "citations": [
+        {
+          "title": "Guía operativa de viáticos",
+          "page": 1,
+          "quote": "La rendición de viáticos locales debe presentarse dentro de 7 días hábiles contados desde el regreso.",
+          "version_id": "ad5d52a5-b4ac-46f1-bfe2-f1226f34debf",
+          "filename": "viaticos-guia.txt",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 49.0,
+      "lexical_http_ms": 7.7,
+      "answer_wait_ms": 2051,
+      "pass": false,
+      "reasons": [
+        "missing answer criterion: 5 dias",
+        "missing answer criterion: (discrep|diferen|contradic|conflict|no (hay|se puede|es)|distint)",
+        "missing supporting citation: viaticos_norma p.1"
+      ]
+    },
+    {
+      "id": "C14",
+      "topic": "Viáticos · pregunta abierta con conflicto",
+      "iteration": 2,
+      "question": "Volví de un viaje local el lunes. ¿Cuántos días hábiles tengo para rendir los viáticos?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "Tienes 7 días hábiles para rendir los viáticos locales, según la guía operativa vigente.",
+      "citations": [
+        {
+          "title": "Guía operativa de viáticos",
+          "page": 1,
+          "quote": "La rendición de viáticos locales debe presentarse dentro de 7 días hábiles contados desde el regreso.",
+          "version_id": "ad5d52a5-b4ac-46f1-bfe2-f1226f34debf",
+          "filename": "viaticos-guia.txt",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 47.8,
+      "lexical_http_ms": 8.1,
+      "answer_wait_ms": 2048,
+      "pass": false,
+      "reasons": [
+        "missing answer criterion: 5 dias",
+        "missing answer criterion: (discrep|diferen|contradic|conflict|no (hay|se puede|es)|distint)",
+        "missing supporting citation: viaticos_norma p.1"
+      ]
+    },
+    {
+      "id": "C14",
+      "topic": "Viáticos · pregunta abierta con conflicto",
+      "iteration": 3,
+      "question": "Volví de un viaje local el lunes. ¿Cuántos días hábiles tengo para rendir los viáticos?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "Tienes 7 días hábiles para rendir los viáticos locales, según la guía operativa vigente.",
+      "citations": [
+        {
+          "title": "Guía operativa de viáticos",
+          "page": 1,
+          "quote": "La rendición de viáticos locales debe presentarse dentro de 7 días hábiles contados desde el regreso.",
+          "version_id": "ad5d52a5-b4ac-46f1-bfe2-f1226f34debf",
+          "filename": "viaticos-guia.txt",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Guía operativa de viáticos",
+          "filename": "viaticos-guia.txt",
+          "page": 1
+        },
+        {
+          "title": "Norma de rendición de viáticos",
+          "filename": "viaticos-norma.md",
+          "page": 1
+        },
+        {
+          "title": "Licencias y cambios de turno",
+          "filename": "licencias.md",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 2
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 40.8,
+      "lexical_http_ms": 9.6,
+      "answer_wait_ms": 2057,
+      "pass": false,
+      "reasons": [
+        "missing answer criterion: 5 dias",
+        "missing answer criterion: (discrep|diferen|contradic|conflict|no (hay|se puede|es)|distint)",
+        "missing supporting citation: viaticos_norma p.1"
+      ]
+    },
+    {
+      "id": "C15",
+      "topic": "Compras · relacionar dos áreas",
+      "iteration": 1,
+      "question": "Se cayó el servicio de pedidos en todas las sedes y ya registramos un P1. ¿A quién avisamos y quién puede aprobar un repuesto indispensable de $210.000?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "Se debe avisar a Guardia Técnica. La Dirección de Guardia puede aprobar el repuesto indispensable.",
+      "citations": [
+        {
+          "title": "Runbook de incidentes",
+          "page": 1,
+          "quote": "P1: si el servicio de pedidos se interrumpe para todas las sedes, el operador de mesa debe avisar a Guardia Técnica en un máximo de 30 minutos.",
+          "version_id": "cdeffae0-5598-449d-9243-688e1fa9388b",
+          "filename": "runbook-incidentes.txt",
+          "source_status": 200,
+          "literal": true
+        },
+        {
+          "title": "Política de compras",
+          "page": 2,
+          "quote": "Si el incidente ya figura como P1 y se trata de un repuesto indispensable,\nDirección de Guardia puede autorizar hasta ARS 220.000 inclusive.",
+          "version_id": "ba275806-0c2f-4c9a-918c-d02c7b501aab",
+          "filename": "compras-v2.pdf",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 41.9,
+      "lexical_http_ms": 7.3,
+      "answer_wait_ms": 3089,
+      "pass": false,
+      "reasons": [
+        "missing answer criterion: (30|treinta) minutos"
+      ]
+    },
+    {
+      "id": "C15",
+      "topic": "Compras · relacionar dos áreas",
+      "iteration": 2,
+      "question": "Se cayó el servicio de pedidos en todas las sedes y ya registramos un P1. ¿A quién avisamos y quién puede aprobar un repuesto indispensable de $210.000?",
+      "expected_outcome": "grounded",
+      "outcome": "grounded",
+      "answer": "Se debe avisar a Guardia Técnica. La Dirección de Guardia puede aprobar el repuesto indispensable.",
+      "citations": [
+        {
+          "title": "Runbook de incidentes",
+          "page": 1,
+          "quote": "P1: si el servicio de pedidos se interrumpe para todas las sedes, el operador de mesa debe avisar a Guardia Técnica en un máximo de 30 minutos.",
+          "version_id": "cdeffae0-5598-449d-9243-688e1fa9388b",
+          "filename": "runbook-incidentes.txt",
+          "source_status": 200,
+          "literal": true
+        },
+        {
+          "title": "Política de compras",
+          "page": 2,
+          "quote": "Si el incidente ya figura como P1 y se trata de un repuesto indispensable,\nDirección de Guardia puede autorizar hasta ARS 220.000 inclusive.",
+          "version_id": "ba275806-0c2f-4c9a-918c-d02c7b501aab",
+          "filename": "compras-v2.pdf",
+          "source_status": 200,
+          "literal": true
+        }
+      ],
+      "top5": [
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 38.5,
+      "lexical_http_ms": 8.7,
+      "answer_wait_ms": 3080,
+      "pass": false,
+      "reasons": [
+        "missing answer criterion: (30|treinta) minutos"
+      ]
+    },
+    {
+      "id": "C15",
+      "topic": "Compras · relacionar dos áreas",
+      "iteration": 3,
+      "question": "Se cayó el servicio de pedidos en todas las sedes y ya registramos un P1. ¿A quién avisamos y quién puede aprobar un repuesto indispensable de $210.000?",
+      "expected_outcome": "grounded",
+      "outcome": "error",
+      "answer": "",
+      "citations": [],
+      "top5": [
+        {
+          "title": "Runbook de incidentes",
+          "filename": "runbook-incidentes.txt",
+          "page": 1
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 2
+        },
+        {
+          "title": "Política de compras",
+          "filename": "compras-v2.pdf",
+          "page": 1
+        },
+        {
+          "title": "Acceso temporal de visitantes",
+          "filename": "visitantes.txt",
+          "page": 1
+        },
+        {
+          "title": "Circuito de pagos a proveedores",
+          "filename": "circuito-pagos.pdf",
+          "page": 1
+        }
+      ],
+      "hit_at_5": true,
+      "all_required_evidence_at_5": true,
+      "hybrid_http_ms": 41.3,
+      "lexical_http_ms": 7.5,
+      "answer_wait_ms": 120216,
+      "pass": false,
+      "reasons": [
+        "expected grounded, got error",
+        "missing answer criterion: guardia tecnica",
+        "missing answer criterion: (30|treinta) minutos",
+        "missing answer criterion: direccion de guardia",
+        "missing supporting citation: incidentes p.1",
+        "missing supporting citation: compras p.2"
+      ],
+      "error": {
+        "code": null,
+        "job_status": "running",
+        "attempts": 1,
+        "timed_out": true
+      }
+    }
+  ],
+  "exploratory_follow_up": null
+}
