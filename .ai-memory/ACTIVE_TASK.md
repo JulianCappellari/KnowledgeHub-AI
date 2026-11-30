@@ -7,4 +7,4 @@
 - Results (4,096 ctx): reference eval Recall@5 1.00, citations 100%, abstention 20/20, leaks 0/30, 10k-chunk p95 150 ms. Matrix: SQLite 32/32 (48/48), PostgreSQL 31/32 (C12 over-abstains 3/3). Abstentions 15/15, controls 24/24 both engines.
 - Tests: 21 pytest (SQLite and PostgreSQL), 9 Playwright incl. axe on conflict callout, ruff, tsc, build.
 - Lessons: sorting evidence before the context budget dropped the best lexical hit (28/32 both engines); a stricter "facts only from current evidence" phrase made the model over-abstain. Both measured and reverted.
-- Open: human validation of docs/evaluation/revision-respaldo-rag-v2.1.csv (first pass by Claude); real institutional corpus (needs user's authorized docs); PG C12; VRAM swapping at 8,192 ctx on this desktop.
+- Open: human validation of the review CSV; real institutional corpus; PG C12. VRAM: 8,192 ctx works when ~8 GB free (30 Nov: first token p95 296 ms, full eval 127 s); swaps only with many GPU apps open.

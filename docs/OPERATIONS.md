@@ -41,10 +41,21 @@ If access or consistency checks fail, stop the worker and API, preserve relevant
 
 ## GPU memory and response time
 
-Generation needs the chat model (`qwen3.5:9b`) and the embedding model (`qwen3-embedding:0.6b-q8_0`) resident together. On the 12 GB reference GPU, desktop applications such as browsers, game launchers, overlays and Docker Desktop also take shared VRAM. When the two models no longer fit at `MAX_CONTEXT=8192`, Ollama unloads the 9B model after each question and loads it again. In the 29 November run that took about 14 s to the first token and 16 s per answer, instead of well under a second.
+Generation needs the chat model (`qwen3.5:9b`) and the embedding model (`qwen3-embedding:0.6b-q8_0`) resident together. At `MAX_CONTEXT=8192`, `ollama ps` reports 6.6 GB for the two models. Measured VRAM use rose by about 8 GB once runtime overhead is included, from 2.4 GB to 10.4 GB of the 12 GB reference GPU.
+
+Measured on the reference workstation (RTX 4070 SUPER 12 GB):
+
+| Condition | VRAM in use before loading | First token p50 / p95 | Answer p50 / p95 |
+| --- | ---: | ---: | ---: |
+| 29 November, many GPU applications open, 8,192 tokens | about 7.5 GB | about 14 s (model reloaded every question) | about 16 s |
+| 30 November, GPU applications closed, 8,192 tokens, 62 generations | 2.4 GB | 265 ms / 296 ms | 1.95 s / 2.36 s |
+
+Only the first generation after start-up loads the model (5.9 s on 30 November). The 30 November full reference run took 127 s for 80 questions and met every specification target: `docs/evaluation/ollama-full-rag-v2.1-ctx8192.json`.
+
+Desktop applications such as browsers, game launchers, overlays and Docker Desktop take shared VRAM. When the two models no longer fit, Ollama unloads the 9B model after each question and loads it again.
 
 - Check with `ollama ps` while a question runs. If only the embedding model is listed, the chat model is being swapped.
-- Close GPU-heavy applications or set `MAX_CONTEXT=4096` in `.env`. All acceptance matrices in docs/ACEPTACION_OPERATIVA.md ran at 4,096.
+- Check `nvidia-smi` before starting. With about 8 GB or more free, 8,192 tokens fits. Otherwise close GPU-heavy applications or set `MAX_CONTEXT=4096` in `.env`. All acceptance matrices in docs/ACEPTACION_OPERATIVA.md ran at 4,096.
 - The model logs `first_token_ms` for each generation (see Observability). A sustained value above 10 s fails the RNF-02 target and indicates swapping.
 
 ## Evaluating your own documents
