@@ -61,7 +61,7 @@ def unanswered() -> Draft:
 
 # Prompt-internal evidence numbers mean nothing to the reader; citations are shown separately.
 INTERNAL_ID = re.compile(
-    r"\s*\((?:evidence\s+|evidencia\s+)?IDs?\s*\d+(?:\s*(?:,|y|and|e)\s*(?:IDs?\s*)?\d+)*\)", re.I
+    r"\s*\((?:evidence\s+|evidencia\s+)?IDs?\s*:?\s*\d+(?:\s*(?:,|y|and|e)\s*(?:IDs?\s*:?\s*)?\d+)*\)", re.I
 )
 
 

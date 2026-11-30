@@ -3,7 +3,6 @@ import logging
 import re
 import time
 import unicodedata
-from collections import defaultdict
 from threading import Event, Thread
 
 from .access import AUDIT, EDIT, READ, audit, require, uid
@@ -32,18 +31,6 @@ def elliptical(question: str) -> bool:
     """Questions that depend on earlier turns: few content terms or explicit back-references."""
     plain = "".join(c for c in unicodedata.normalize("NFKD", question) if not unicodedata.combining(c))
     return len(terms(question)) <= 3 or bool(REFERENCE.search(plain))
-
-
-def fuse(rankings: list[list[Source]], top_k: int) -> list[Source]:
-    if len(rankings) == 1:
-        return rankings[0]
-    scores: dict[str, float] = defaultdict(float)
-    found: dict[str, Source] = {}
-    for weight, ranking in zip((1.0, 0.9), rankings, strict=False):
-        for rank, source in enumerate(ranking, 1):
-            scores[source["id"]] += weight / (60 + rank)
-            found[source["id"]] = source
-    return [found[key] for key in sorted(scores, key=lambda key: (-scores[key], key))[:top_k]]
 
 
 def flag_conflicts(answer: Answer, sources: list[Source]) -> Answer:
@@ -224,23 +211,22 @@ class Worker:
             )
         if not ready:
             return [], "", None
-        # A follow-up such as "¿Y en el segundo caso?" has almost no searchable terms.
-        # It is searched on its own and together with the previous question; the
-        # standalone ranking keeps priority in the fusion.
-        queries = [question] + ([" ".join((history[-1], question))] if history else [])
+        # A follow-up such as "¿Y en el segundo caso?" has almost no searchable terms, so it
+        # is searched together with the previous turn only. Searching it on its own as well
+        # retrieves look-alike noise that also matches the combined query and outranks the
+        # relevant passage in the fusion (observed with an 11-document corpus).
+        query = " ".join((history[-1], question)) if history else question
         model = self.provider.embedding_id()
-        vectors = self.provider.embed(queries, query=True)
+        vector = self.provider.embed([query], query=True)[0]
         with self.db.tx() as cx:
             require(cx, workspace, user, READ)
-            rankings = [search(cx, workspace, user, query, model, vector, top_k)
-                        for query, vector in zip(queries, vectors, strict=True)]
-        return fuse(rankings, top_k), model, vectors[-1]
+            return search(cx, workspace, user, query, model, vector, top_k), model, vector
 
     def order_evidence(self, workspace: str, user: str, sources: list[Source],
                        model: str, vector: list[float] | None) -> list[Source]:
         """Present the already budgeted evidence in an engine-independent relevance order.
 
-        The context budget is applied to the fused ranking first so the best lexical and
+        The context budget is applied to the hybrid ranking first so the best lexical and
         vector hits are never displaced; only the order shown to the model changes.
         """
         with self.db.tx() as cx:

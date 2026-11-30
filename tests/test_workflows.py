@@ -418,7 +418,7 @@ def test_internal_evidence_numbers_are_removed_from_answers():
 
     source = {"id": "chunk", "text": NORMA}
     draft = Draft(scope_check="", insufficient_evidence=False,
-                  answer="Uno indica 5 días hábiles (evidence ID 1) y otro 7 (ID 1 y 2).",
+                  answer="Uno indica 5 días hábiles (evidence ID 1) y otro 7 (ID 1 y 2)(evidence ID: 3).",
                   citations=[Reference(id="1", quote=NORMA)])
     assert validated(draft, [source]).text == "Uno indica 5 días hábiles y otro 7."
 
@@ -498,3 +498,32 @@ def test_follow_up_carries_the_previous_grounded_answer(env):
     worker.run_once()
     assert seen[-1] == ("¿A los cuántos días se pagan las facturas ordinarias recibidas?\n"
                         "Respuesta anterior: Las facturas ordinarias se pagan a los 30 dias de recibidas.",)
+
+
+def test_follow_up_retrieval_is_not_crowded_out_by_look_alike_noise(env):
+    client, worker, space, _, _ = env
+    upload(client, space, "pagos.md", b"Las facturas ordinarias se pagan a los 30 dias de recibidas.")
+    upload(client, space, "transporte.md", b"El transporte urgente se paga a los 15 dias de recibido.")
+    for number, text in enumerate((
+        "En el segundo caso de uso del comedor se reserva una mesa.",
+        "El segundo caso de prueba del laboratorio usa el armario violeta.",
+        "Cada caso del segundo piso se registra en el libro de guardia.",
+    )):
+        upload(client, space, f"ruido-{number}.md", text.encode())
+    for _ in range(5):
+        worker.run_once()
+    seen = []
+
+    class Recording(Extractive):
+        def generate(self, question, sources, history=()):
+            seen.append([source["text"] for source in sources])
+            return super().generate(question, sources, history)
+
+    worker.provider = Recording()
+    convo = client.post("/v1/conversations", json={"workspace_id": space}).json()["id"]
+    for question in ("¿Cuándo se pagan las facturas ordinarias? Luego quiero el transporte urgente.",
+                     "¿Y en el segundo caso?"):
+        assert_code(client.post(f"/v1/conversations/{convo}/messages",
+                                json={"question": question, "top_k": 2}), 202)
+        worker.run_once()
+    assert any("transporte urgente" in text for text in seen[-1]), seen[-1]
